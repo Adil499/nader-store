@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 64" fill="none">
+  <defs>
+    <linearGradient id="logoBg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <linearGradient id="logoAmber" x1="12" y1="10" x2="54" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+  </defs>
+  <!-- Mark on Right for RTL lockup -->
+  <g transform="translate(196, 0)">
+    <rect width="64" height="64" rx="16" fill="url(#logoBg)"/>
+    <rect x="2" y="2" width="60" height="60" rx="14" stroke="#F59E0B" stroke-opacity="0.35" stroke-width="1.5"/>
+    <polygon points="32,12 52,22 32,32 12,22" fill="#F8FAFC"/>
+    <polygon points="12,22 32,32 32,50 12,40" fill="#CBD5E1"/>
+    <polygon points="52,22 32,32 32,50 52,40" fill="url(#logoAmber)"/>
+    <ellipse cx="32" cy="18" rx="2.4" ry="1.3" fill="#94A3B8"/>
+    <ellipse cx="24" cy="22" rx="2.4" ry="1.3" fill="#94A3B8"/>
+    <ellipse cx="40" cy="22" rx="2.4" ry="1.3" fill="#94A3B8"/>
+    <ellipse cx="32" cy="26" rx="2.4" ry="1.3" fill="#94A3B8"/>
+    <line x1="36" y1="37" x2="48" y2="31" stroke="#FFFFFF" stroke-opacity="0.65" stroke-width="1.8" stroke-linecap="round"/>
+    <line x1="36" y1="42" x2="48" y2="36" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="1.8" stroke-linecap="round"/>
+  </g>
+  <!-- Arabic Wordmark -->
+  <text x="184" y="31" text-anchor="end" font-family="Cairo, Tajawal, Segoe UI, sans-serif" font-size="22" font-weight="800" fill="#0F172A">النادر للعزل والبناء</text>
+  <text x="184" y="51" text-anchor="end" font-family="Cairo, Tajawal, Segoe UI, sans-serif" font-size="11.5" font-weight="600" fill="#D97706" letter-spacing="0.4">AL-NADER STYROPOR &amp; INSULATION</text>
+</svg>

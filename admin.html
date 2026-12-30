@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة التحكم | النادر للعزل والبناء</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+
+  <!-- PIN Gate -->
+  <section id="loginScreen" class="login-screen">
+    <form id="loginForm" class="login-card">
+      <img src="assets/favicon.svg" alt="شعار المتجر" />
+      <h1>لوحة تحكم المتجر</h1>
+      <p>أدخل رمز الدخول الخاص بالإدارة لتعديل المنتجات والأسعار ونشر التحديثات.</p>
+      <input id="pinInput" class="pin-input" type="password" inputmode="numeric" autocomplete="current-password" placeholder="••••" required />
+      <div id="loginError" class="login-error"></div>
+      <button type="submit" class="btn btn-amber" style="width:100%; padding:13px; font-size:1rem;">دخول للوحة التحكم</button>
+      <div class="login-hint">
+        الرمز الافتراضي الأولي: <strong>1234</strong><br />
+        (يمكنك تغييره فوراً من تبويب «الإعدادات» داخل اللوحة)
+      </div>
+      <div style="margin-top:14px;">
+        <a href="index.html" style="font-size:0.86rem; color:var(--slate-600); font-weight:700;">← العودة إلى المتجر</a>
+      </div>
+    </form>
+  </section>
+
+  <!-- Main Admin Application -->
+  <div id="adminApp" class="admin-app">
+    <header class="topbar">
+      <div class="topbar-brand">
+        <img src="assets/favicon.svg" alt="شعار" />
+        <div>
+          <strong id="adminStoreName">النادر للعزل والبناء</strong>
+          <span>لوحة إدارة المنتجات والأسعار والنشر المباشر</span>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span id="publishStatusPill" class="status-pill clean">● متطابق مع المنشور</span>
+        <a href="index.html?preview=local" target="_blank" rel="noopener" class="btn btn-ghost-light">👁 معاينة التعديلات</a>
+        <button id="btnPublishGitHub" type="button" class="btn btn-amber">🚀 نشر التحديثات على GitHub</button>
+        <button id="btnLogout" type="button" class="btn btn-ghost-light" title="تسجيل الخروج">خروج</button>
+      </div>
+    </header>
+
+    <nav class="tabs-bar">
+      <button type="button" class="nav-tab active" data-tab="overview">📊 نظرة عامة</button>
+      <button type="button" class="nav-tab" data-tab="products">🧱 المنتجات والمقاسات</button>
+      <button type="button" class="nav-tab" data-tab="prices">💲 محرر الأسعار السريع</button>
+      <button type="button" class="nav-tab" data-tab="orders">📋 سجل الطلبات</button>
+      <button type="button" class="nav-tab" data-tab="settings">⚙️ الإعدادات والربط مع GitHub</button>
+    </nav>
+
+    <main class="admin-main">
+      <!-- TAB 1: Overview -->
+      <section id="tab-overview" class="tab-panel active">
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span>المنتجات المفعّلة</span>
+            <strong id="statProducts">0</strong>
+            <small id="statVariants">0 مقاس وكثافة</small>
+          </div>
+          <div class="stat-box">
+            <span>أصناف مسعّرة</span>
+            <strong id="statPriced">0</strong>
+            <small id="statPriceMode">عرض الأسعار مفعّل</small>
+          </div>
+          <div class="stat-box">
+            <span>الطلبات المسجّلة</span>
+            <strong id="statOrders">0</strong>
+            <small id="statNewOrders">0 طلبات جديدة</small>
+          </div>
+          <div class="stat-box">
+            <span>حالة ربط GitHub</span>
+            <strong id="statGhState" style="font-size:1.15rem">غير مربوط</strong>
+            <small id="statVersion">الإصدار —</small>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>تحكم سريع بظهور الأسعار للزبائن</h2>
+              <p class="card-sub">يمكنك إظهار الأسعار التي أدخلتها، أو إخفاء جميع الأسعار مؤقتاً ليظهر للزبون «اطلب عرض سعر».</p>
+            </div>
+          </div>
+          <div class="switch-row">
+            <div>
+              <strong>إظهار الأسعار في المتجر للزبائن</strong>
+              <p class="card-sub">ملاحظة: أي مقاس تترك سعره فارغاً سيظهر تلقائياً كـ «اطلب عرض سعر» حتى لو كان هذا الخيار مفعّلاً.</p>
+            </div>
+            <label class="switch">
+              <input id="quickTogglePrices" type="checkbox" />
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>أدوات النسخ الاحتياطي والمزامنة اليدوية</h2>
+              <p class="card-sub">احتفظ بنسخة من ملف المتجر أو اسحب أحدث نسخة منشورة في أي وقت.</p>
+            </div>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button id="btnDownloadJson" type="button" class="btn btn-outline">⬇ تحميل ملف data/catalog.json</button>
+            <label class="btn btn-outline" style="cursor:pointer;">
+              ⬆ استيراد ملف catalog.json
+              <input id="inputImportJson" type="file" accept=".json" hidden />
+            </label>
+            <button id="btnResetToRemote" type="button" class="btn btn-danger">↺ إلغاء المسودة واسترجاع النسخة المنشورة</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: Products -->
+      <section id="tab-products" class="tab-panel">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>إدارة المنتجات والمقاسات والصور</h2>
+              <p class="card-sub">عدّل الاستربور المثقّب أو ألواح العزل، أو أضف أي منتج جديد مع مقاساته وصوره.</p>
+            </div>
+            <button id="btnNewProduct" type="button" class="btn btn-amber">+ إضافة منتج جديد</button>
+          </div>
+          <div id="adminProductsList" class="admin-products-grid"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: Quick Price Matrix -->
+      <section id="tab-prices" class="tab-panel">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>محرر الأسعار والمخزون السريع</h2>
+              <p class="card-sub">أدخل السعر لأي مقاس أو اتركه فارغاً ليبقى «اطلب عرض سعر». بعد التعديل اضغط «نشر التحديثات على GitHub».</p>
+            </div>
+            <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+              <select id="priceCurrencySelect" class="select" style="width:auto;">
+                <option value="USD">الدولار الأمريكي ($)</option>
+                <option value="SYP">الليرة السورية (ل.س)</option>
+              </select>
+              <button id="btnBulkPriceAdjust" type="button" class="btn btn-outline btn-sm">٪ تعديل جماعي</button>
+              <button id="btnClearAllPrices" type="button" class="btn btn-danger btn-sm">مسح كل الأسعار</button>
+            </div>
+          </div>
+
+          <div class="switch-row" style="margin-bottom:16px;">
+            <div>
+              <strong>عرض الأسعار للزبائن في المتجر</strong>
+              <p class="card-sub">أطفئ هذا الزر إذا أردت إخفاء جميع الأسعار مؤقتاً دون حذف الأرقام التي أدخلتها.</p>
+            </div>
+            <label class="switch">
+              <input id="matrixTogglePrices" type="checkbox" />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div id="priceMatrixContainer"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: Orders -->
+      <section id="tab-orders" class="tab-panel">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>سجل ومتابعة الطلبات</h2>
+              <p class="card-sub">الطلبات تُحفظ بخصوصية على جهازك (لا تُنشر للعلن على GitHub حفاظاً على أرقام الزبائن).</p>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button id="btnPasteWaOrder" type="button" class="btn btn-amber btn-sm">📋 لصق طلب من واتساب</button>
+              <button id="btnExportOrdersCsv" type="button" class="btn btn-outline btn-sm">📊 تصدير Excel (CSV)</button>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
+            <button type="button" class="btn btn-dark btn-sm order-filter active" data-filter="all">الكل</button>
+            <button type="button" class="btn btn-outline btn-sm order-filter" data-filter="new">جديد</button>
+            <button type="button" class="btn btn-outline btn-sm order-filter" data-filter="processing">قيد التجهيز</button>
+            <button type="button" class="btn btn-outline btn-sm order-filter" data-filter="done">تم التسليم</button>
+            <button type="button" class="btn btn-outline btn-sm order-filter" data-filter="cancelled">ملغي</button>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>رقم الطلب</th>
+                  <th>الزبون والهاتف</th>
+                  <th>الفرع</th>
+                  <th>الأصناف</th>
+                  <th>التاريخ</th>
+                  <th>الحالة</th>
+                  <th>إجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="ordersTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: Settings & GitHub -->
+      <section id="tab-settings" class="tab-panel">
+        <!-- GitHub Sync Card -->
+        <div class="card" style="border:2px solid var(--amber-500);">
+          <div class="card-head">
+            <div>
+              <h2>🚀 ربط النشر التلقائي مع GitHub Pages</h2>
+              <p class="card-sub">بعد ضبط هذه البيانات مرة واحدة على جهاز نادر، يصبح زر «نشر التحديثات» يحدّث المتجر لكل الزبائن خلال ثوانٍ.</p>
+            </div>
+          </div>
+
+          <div id="ghTestResult" style="margin-bottom:14px; display:none;"></div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="ghOwner">اسم المستخدم على GitHub (Owner)</label>
+              <input id="ghOwner" class="input" dir="ltr" placeholder="مثال: nader-insulation" />
+            </div>
+            <div class="field">
+              <label for="ghRepo">اسم المستودع (Repository Name)</label>
+              <input id="ghRepo" class="input" dir="ltr" placeholder="مثال: nader-store" />
+            </div>
+            <div class="field">
+              <label for="ghBranch">اسم الفرع (Branch)</label>
+              <input id="ghBranch" class="input" dir="ltr" value="main" placeholder="main" />
+            </div>
+            <div class="field">
+              <label for="ghToken">مفتاح الوصول الشخصي (Fine-Grained Token)</label>
+              <input id="ghToken" class="input" dir="ltr" type="password" placeholder="github_pat_..." />
+            </div>
+          </div>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;">
+            <button id="btnSaveGhConfig" type="button" class="btn btn-dark">حفظ إعدادات GitHub</button>
+            <button id="btnTestGh" type="button" class="btn btn-amber">فحص الاتصال الآن</button>
+          </div>
+
+          <div class="alert-box alert-info" style="margin-top:16px;">
+            🔒 مفتاح Token يُحفظ فقط داخل متصفح هذا الجهاز ولا يُرفع أبداً إلى GitHub أو للزبائن.
+          </div>
+
+          <ol class="steps-list">
+            <li><strong>1. إنشاء المستودع:</strong> أنشئ مستودعاً عاماً (Public) مجانياً على GitHub وارفع محتويات مجلد <code>store</code> داخله.</li>
+            <li><strong>2. تفعيل الرابط المجاني:</strong> من إعدادات المستودع ← <strong>Pages</strong> ← اختر الفرع <code>main</code> والمجلد <code>/ (root)</code> ← اضغط Save ليظهر رابط المتجر.</li>
+            <li><strong>3. إنشاء مفتاح النشر (دقيقتين):</strong> من GitHub ← Settings ← Developer settings ← Personal access tokens ← <strong>Fine-grained tokens</strong> ← Generate new token ← اختر <strong>Only select repositories</strong> (حدد مستودع المتجر فقط) ← تحت <strong>Repository permissions</strong> فعّل <strong>Contents: Read and write</strong> ← انسخ المفتاح والصقه هنا!</li>
+          </ol>
+        </div>
+
+        <!-- Store Identity & Contact Settings -->
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>هوية المتجر ومعلومات التواصل</h2>
+              <p class="card-sub">أي تغيير هنا ينعكس على الواجهة الرئيسية بعد الضغط على «نشر التحديثات».</p>
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="setStoreName">اسم المتجر (بالعربية)</label>
+              <input id="setStoreName" class="input" />
+            </div>
+            <div class="field">
+              <label for="setEnglishName">الاسم الإنجليزي المختصر</label>
+              <input id="setEnglishName" class="input" dir="ltr" />
+            </div>
+            <div class="field">
+              <label for="setTagline">الشعار النصي المختصر</label>
+              <input id="setTagline" class="input" />
+            </div>
+            <div class="field">
+              <label for="setHeroBadge">شارة أعلى الصفحة الرئيسية</label>
+              <input id="setHeroBadge" class="input" />
+            </div>
+            <div class="field full">
+              <label for="setHeroTitle">العنوان الرئيسي الكبير (Hero Title)</label>
+              <input id="setHeroTitle" class="input" />
+            </div>
+            <div class="field full">
+              <label for="setHeroSubtitle">الوصف الترحيبي أسفل العنوان</label>
+              <textarea id="setHeroSubtitle" class="textarea"></textarea>
+            </div>
+            <div class="field full">
+              <label for="setAnnouncement">الشريط الإعلاني العلوي</label>
+              <input id="setAnnouncement" class="input" />
+            </div>
+            <div class="field">
+              <label for="setPhone">رقم الاتصال المعروض</label>
+              <input id="setPhone" class="input" dir="ltr" placeholder="0933969957" />
+            </div>
+            <div class="field">
+              <label for="setWhatsapp">رقم واتساب الدولي (بدون +)</label>
+              <input id="setWhatsapp" class="input" dir="ltr" placeholder="963933969957" />
+            </div>
+            <div class="field full">
+              <label for="setPriceHiddenLabel">العبارة البديلة عند عدم وضع سعر</label>
+              <input id="setPriceHiddenLabel" class="input" placeholder="تواصل للسعر / اطلب عرض سعر" />
+            </div>
+          </div>
+          <div style="margin-top:16px;">
+            <button id="btnSaveStoreSettings" type="button" class="btn btn-dark">حفظ بيانات المتجر</button>
+          </div>
+        </div>
+
+        <!-- Branches Management -->
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>إدارة الفروع ومراكز التوزيع</h2>
+              <p class="card-sub">أضف أو عدّل عناوين مراكز الوكلاء وأرقامها.</p>
+            </div>
+            <button id="btnAddBranch" type="button" class="btn btn-outline btn-sm">+ إضافة فرع جديد</button>
+          </div>
+          <div id="branchesEditorList" style="display:grid; gap:12px;"></div>
+        </div>
+
+        <!-- Change Admin PIN -->
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>تغيير رمز الدخول للوحة التحكم (PIN)</h2>
+              <p class="card-sub">يُحفظ الرمز مشفّراً (SHA-256) داخل بيانات المتجر.</p>
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="newPinInput">الرمز الجديد (4 أرقام أو أكثر)</label>
+              <input id="newPinInput" class="input" type="password" placeholder="أدخل الرمز الجديد" />
+            </div>
+            <div class="field">
+              <label for="confirmPinInput">تأكيد الرمز الجديد</label>
+              <input id="confirmPinInput" class="input" type="password" placeholder="أعد إدخال الرمز" />
+            </div>
+          </div>
+          <div style="margin-top:14px;">
+            <button id="btnChangePin" type="button" class="btn btn-dark">تحديث رمز الدخول</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Product Editor Modal -->
+  <div id="productModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="productModalTitle">تعديل المنتج</h3>
+        <button id="btnCloseProductModal" type="button" class="btn btn-ghost-light btn-sm">✕</button>
+      </div>
+      <div class="modal-body">
+        <input id="editProdId" type="hidden" />
+        <div class="form-grid">
+          <div class="field">
+            <label for="editProdName">اسم المنتج *</label>
+            <input id="editProdName" class="input" placeholder="مثال: ألواح عزل بين الجدران" />
+          </div>
+          <div class="field">
+            <label for="editProdSubtitle">العنوان الفرعي</label>
+            <input id="editProdSubtitle" class="input" placeholder="مثال: بديل الهوردي الهندسي" />
+          </div>
+          <div class="field">
+            <label for="editProdCategory">التصنيف</label>
+            <input id="editProdCategory" class="input" placeholder="مثال: بديل الهوردي / ألواح عزل" />
+          </div>
+          <div class="field">
+            <label for="editProdBadge">شارة مميزة (اختياري)</label>
+            <input id="editProdBadge" class="input" placeholder="مثال: الأكثر طلباً" />
+          </div>
+          <div class="field">
+            <label for="editProdUnit">وحدة البيع</label>
+            <input id="editProdUnit" class="input" placeholder="قطعة / لوح / متر" />
+          </div>
+          <div class="field">
+            <label for="editProdActive">حالة الظهور في المتجر</label>
+            <select id="editProdActive" class="select">
+              <option value="true">مفعّل (ظاهر للزبائن)</option>
+              <option value="false">مخفي مؤقتاً</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="editProdPrimaryLabel">تسمية الخيار الأول</label>
+            <input id="editProdPrimaryLabel" class="input" placeholder="المقاس (سم)" />
+          </div>
+          <div class="field">
+            <label for="editProdSecondaryLabel">تسمية الخيار الثاني</label>
+            <input id="editProdSecondaryLabel" class="input" placeholder="الكثافة / السماكة" />
+          </div>
+          <div class="field full">
+            <label for="editProdDesc">وصف المنتج</label>
+            <textarea id="editProdDesc" class="textarea"></textarea>
+          </div>
+          <div class="field full">
+            <label for="editProdFeatures">المميزات (ميزة واحدة في كل سطر)</label>
+            <textarea id="editProdFeatures" class="textarea" placeholder="ميزة 1&#10;ميزة 2"></textarea>
+          </div>
+        </div>
+
+        <!-- Images Manager -->
+        <div style="border-top:1px solid var(--slate-200); padding-top:14px;">
+          <div class="card-head" style="margin-bottom:10px;">
+            <strong style="font-size:0.95rem;">صور المنتج (تُضغط وتُرفع تلقائياً إلى GitHub عند النشر)</strong>
+            <label class="btn btn-amber btn-sm" style="cursor:pointer;">
+              📷 إضافة صورة من الجهاز
+              <input id="editProdImageUpload" type="file" accept="image/*" multiple hidden />
+            </label>
+          </div>
+          <div id="editProdImagesRow" class="editor-images-row"></div>
+        </div>
+
+        <!-- Variants Manager -->
+        <div style="border-top:1px solid var(--slate-200); padding-top:14px;">
+          <div class="card-head" style="margin-bottom:10px;">
+            <strong style="font-size:0.95rem;">المقاسات والكثافات / السماكات</strong>
+          </div>
+
+          <!-- Quick Batch Variant Generator -->
+          <div style="background:var(--amber-50); border:1px solid #FDE68A; border-radius:14px; padding:12px; margin-bottom:12px;">
+            <div style="font-size:0.84rem; font-weight:800; color:#92400E; margin-bottom:8px;">⚡ مولّد مقاسات سريع (أضف مقاساً مع عدة كثافات أو سماكات دفعة واحدة)</div>
+            <div class="form-grid-3">
+              <input id="batchDim" class="input" dir="ltr" placeholder="المقاس: 200×100" />
+              <input id="batchOptions" class="input" placeholder="الخيارات مفصولة بفاصلة: 2 سم, 3 سم, 4 سم" />
+              <button id="btnRunBatchVariants" type="button" class="btn btn-dark">+ توليد المقاسات</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table" style="min-width:540px;">
+              <thead>
+                <tr>
+                  <th>المقاس</th>
+                  <th>الكثافة / السماكة</th>
+                  <th>التغطية (م²)</th>
+                  <th>السعر (اختياري)</th>
+                  <th>متوفر</th>
+                  <th>حذف</th>
+                </tr>
+              </thead>
+              <tbody id="editVariantsBody"></tbody>
+            </table>
+          </div>
+          <button id="btnAddSingleVariant" type="button" class="btn btn-outline btn-sm" style="margin-top:10px;">+ إضافة صف مقاس واحد</button>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button id="btnCancelProductModal" type="button" class="btn btn-outline">إلغاء</button>
+        <button id="btnSaveProductModal" type="button" class="btn btn-amber">حفظ المنتج</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Paste WhatsApp Order Modal -->
+  <div id="waOrderModal" class="modal-backdrop">
+    <div class="modal-box" style="max-width:560px;">
+      <div class="modal-head">
+        <h3>تسجيل طلب وارد من واتساب</h3>
+        <button id="btnCloseWaModal" type="button" class="btn btn-ghost-light btn-sm">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="card-sub">انسخ رسالة الطلب التي وصلتك على واتساب من الزبون والصقها هنا ليتم حفظها في جدول الطلبات تلقائياً:</p>
+        <textarea id="waOrderPasteText" class="textarea" style="min-height:170px;" placeholder="الصق رسالة طلب واتساب هنا..."></textarea>
+      </div>
+      <div class="modal-foot">
+        <button id="btnCancelWaModal" type="button" class="btn btn-outline">إلغاء</button>
+        <button id="btnConfirmWaPaste" type="button" class="btn btn-amber">استخراج وحفظ الطلب</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>
