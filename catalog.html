@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>الكتالوج الرسمي | النادر للعزل والبناء</title>
+  <title>الوكيل الحصري لبيع الاستربور للفلين المثقّب — الكتالوج الرسمي</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -100,15 +100,15 @@
       flex-shrink: 0;
     }
     .bh-brand h1 {
-      font-size: 1.65rem;
+      font-size: 1.42rem;
       font-weight: 900;
-      line-height: 1.2;
+      line-height: 1.3;
     }
     .bh-brand .sub {
       color: #FBBF24;
-      font-size: 0.9rem;
-      font-weight: 700;
-      margin-top: 2px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      margin-top: 4px;
     }
     .bh-meta {
       text-align: left;
@@ -321,8 +321,8 @@
       <div class="bh-brand">
         <img src="assets/favicon.svg" alt="شعار المتجر" />
         <div>
-          <h1 id="catStoreName">النادر للعزل والبناء</h1>
-          <div id="catStoreTagline" class="sub">الحل العملي والسريع للبناء والتشطيب</div>
+          <h1 id="catStoreName">الوكيل الحصري لبيع الاستربور للفلين المثقّب</h1>
+          <div id="catStoreTagline" class="sub">مركز وكيل حمص وحماة ومركز دمشق وريفها</div>
         </div>
       </div>
       <div class="bh-meta">
@@ -394,21 +394,24 @@
       const { store, branches, products } = catalog;
       const activeProducts = (products || []).filter((p) => p.active !== false);
 
-      document.title = `كتالوج ${store.name} — الإصدار ${catalog.version || ''}`;
-      $('catStoreName').textContent = store.name;
-      $('catStoreTagline').textContent = store.tagline || '';
+      const catalogHeaderTitle = 'الوكيل الحصري لبيع الاستربور للفلين المثقّب';
+      const catalogHeaderSubtitle = 'مركز وكيل حمص وحماة ومركز دمشق وريفها';
+
+      document.title = `${catalogHeaderTitle} — الكتالوج الرسمي (${catalog.version || ''})`;
+      $('catStoreName').textContent = catalogHeaderTitle;
+      $('catStoreTagline').textContent = catalogHeaderSubtitle;
       $('catVersion').textContent = catalog.version || '1.0';
       $('catUpdated').textContent = formatArabicDate(catalog.updatedAt);
       $('catPhone').textContent = store.phoneDisplay || '0933969957';
       $('catIntro').textContent = store.heroSubtitle || store.tagline || '';
-      $('catFooterRights').textContent = `© ${new Date().getFullYear()} ${store.name} — كتالوج محدث تلقائياً`;
+      $('catFooterRights').textContent = `© ${new Date().getFullYear()} ${catalogHeaderTitle} — ${catalogHeaderSubtitle}`;
 
       const storeUrl = window.location.origin.startsWith('http')
         ? `${window.location.origin}${window.location.pathname.replace(/catalog\.html$/, '')}`
         : 'https://adil499.github.io/nader-store/';
       $('catStoreUrl').textContent = storeUrl;
 
-      const shareMsg = `تصفّح الكتالوج الرسمي المحدّث لـ ${store.name} (جميع المقاسات والكثافات والأسعار):\n${window.location.href}`;
+      const shareMsg = `تصفّح الكتالوج الرسمي المحدّث — ${catalogHeaderTitle} (${catalogHeaderSubtitle}):\n${window.location.href}`;
       $('btnShareWa').href = `https://wa.me/?text=${encodeURIComponent(shareMsg)}`;
 
       $('catProductsList').innerHTML = activeProducts.map((p) => {
