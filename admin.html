@@ -18,6 +18,9 @@
       <img src="assets/favicon.svg" alt="شعار المتجر" />
       <h1>لوحة تحكم المتجر</h1>
       <p>أدخل رمز الدخول الخاص بالإدارة لتعديل المنتجات والأسعار ونشر التحديثات.</p>
+      <div id="setupAppliedBanner" class="alert-box alert-success" style="display:none; margin-bottom:14px; font-size:0.84rem;">
+        ✅ تم ربط هذا الجهاز بنظام النشر التلقائي بنجاح! أدخل رمز الدخول للمتابعة.
+      </div>
       <input id="pinInput" class="pin-input" type="password" inputmode="numeric" autocomplete="current-password" placeholder="••••" required />
       <div id="loginError" class="login-error"></div>
       <button type="submit" class="btn btn-amber" style="width:100%; padding:13px; font-size:1rem;">دخول للوحة التحكم</button>
@@ -244,6 +247,13 @@
           <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;">
             <button id="btnSaveGhConfig" type="button" class="btn btn-dark">حفظ إعدادات GitHub</button>
             <button id="btnTestGh" type="button" class="btn btn-amber">فحص الاتصال الآن</button>
+            <button id="btnCopyMagicLink" type="button" class="btn btn-green">🔗 نسخ رابط التفعيل الجاهز لجهاز نادر</button>
+          </div>
+
+          <div id="magicLinkBox" class="alert-box alert-warn" style="display:none; margin-top:12px;">
+            <div style="margin-bottom:6px;">🔐 <strong>رابط التفعيل السري لجهاز نادر (يُرسل لنادر فقط):</strong></div>
+            <input id="magicLinkOutput" class="input" dir="ltr" readonly style="font-size:0.78rem; margin-bottom:6px;" />
+            <div style="font-size:0.8rem;">عندما يفتحه نادر مرة واحدة من موبايله، يرتبط جهازه تلقائياً ويُحذف الرمز من شريط العنوان فوراً. يُنصح بحذف الرسالة من واتساب بعد أن يفتحه نادر أول مرة.</div>
           </div>
 
           <div class="alert-box alert-info" style="margin-top:16px;">

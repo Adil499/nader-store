@@ -889,6 +889,37 @@ function bindEvents() {
     renderOverview();
   });
 
+  // One-click Private Auto-Link Generator for Nader's phone/device
+  $('btnCopyMagicLink').addEventListener('click', async () => {
+    const cfg = collectGhForm();
+    if (!isGitHubConfigured(cfg)) {
+      return showToast('أدخل بيانات GitHub ومفتاح Token أولاً قبل إنشاء رابط التفعيل');
+    }
+    saveGitHubConfig(cfg);
+    const payload = JSON.stringify({
+      o: cfg.owner,
+      r: cfg.repo,
+      b: cfg.branch || 'main',
+      t: cfg.token
+    });
+    const encoded = btoa(unescape(encodeURIComponent(payload)))
+      .replace(/\+/g, '-')
+      .replace(/\//g, '_')
+      .replace(/=+$/, '');
+    const baseUrl = `${window.location.origin}${window.location.pathname}`;
+    const magicUrl = `${baseUrl}#setup=${encoded}`;
+
+    $('magicLinkOutput').value = magicUrl;
+    $('magicLinkBox').style.display = 'block';
+    try {
+      await navigator.clipboard.writeText(magicUrl);
+      showToast('✅ تم نسخ رابط التفعيل الجاهز — أرسله لنادر ليفتحه مرة واحدة من موبايله');
+    } catch {
+      $('magicLinkOutput').select();
+      showToast('تم تجهيز الرابط أدناه — انسخه وأرسله لنادر');
+    }
+  });
+
   // Publish Button -> GitHub API
   $('btnPublishGitHub').addEventListener('click', async () => {
     const cfg = getGitHubConfig();
@@ -977,8 +1008,37 @@ function bindEvents() {
   });
 }
 
+// ===== Auto-Import GitHub Config from Private #setup= Hash Link =====
+function applySetupFromHash() {
+  const hash = window.location.hash || '';
+  if (!hash.startsWith('#setup=')) return false;
+  try {
+    let b64 = hash.slice('#setup='.length).replace(/-/g, '+').replace(/_/g, '/');
+    while (b64.length % 4) b64 += '=';
+    const jsonStr = decodeURIComponent(escape(atob(b64)));
+    const data = JSON.parse(jsonStr);
+    if (data && data.o && data.r && data.t) {
+      saveGitHubConfig({
+        owner: data.o,
+        repo: data.r,
+        branch: data.b || 'main',
+        token: data.t
+      });
+      // Immediately scrub token from URL bar & browser history
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+      const banner = $('setupAppliedBanner');
+      if (banner) banner.style.display = 'block';
+      return true;
+    }
+  } catch (err) {
+    console.warn('Invalid setup hash:', err);
+  }
+  return false;
+}
+
 // ===== Init =====
 async function init() {
+  const setupApplied = applySetupFromHash();
   state.orders = getSavedOrders();
   const draftRaw = localStorage.getItem(STORAGE_KEYS.DRAFT_CATALOG);
   const { catalog: remoteCatalog } = await loadCatalog({ allowLocalPreview: false });
@@ -999,6 +1059,9 @@ async function init() {
 
   bindEvents();
   checkLogin();
+  if (setupApplied) {
+    showToast('✅ تم ربط هذا الجهاز بنظام النشر على GitHub تلقائياً!');
+  }
 }
 
 init();
