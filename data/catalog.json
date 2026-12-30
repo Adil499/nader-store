@@ -1,6 +1,6 @@
 {
-  "version": "2026.12.30.164135",
-  "updatedAt": "2026-12-30T13:41:35.395Z",
+  "version": "2026.12.30.172425",
+  "updatedAt": "2026-12-30T14:24:25.100Z",
   "store": {
     "name": "النادر للعزل والبناء",
     "englishName": "AL-NADER INSULATION",
@@ -65,7 +65,7 @@
           "dimension": "202×51×15",
           "option": "كثافة 8",
           "areaM2": 1.03,
-          "price": 250,
+          "price": 0,
           "inStock": true
         },
         {
@@ -73,7 +73,7 @@
           "dimension": "202×51×15",
           "option": "كثافة 10",
           "areaM2": 1.03,
-          "price": 250,
+          "price": 0,
           "inStock": true
         },
         {
@@ -81,7 +81,7 @@
           "dimension": "202×51×15",
           "option": "كثافة 12",
           "areaM2": 1.03,
-          "price": 250,
+          "price": 0,
           "inStock": true
         },
         {
@@ -89,7 +89,7 @@
           "dimension": "202×51×15",
           "option": "كثافة 14",
           "areaM2": 1.03,
-          "price": 249.97,
+          "price": 0,
           "inStock": true
         },
         {
@@ -97,7 +97,7 @@
           "dimension": "202×41×15",
           "option": "كثافة 8",
           "areaM2": 0.83,
-          "price": 250,
+          "price": 0,
           "inStock": true
         },
         {
@@ -105,7 +105,7 @@
           "dimension": "202×41×15",
           "option": "كثافة 10",
           "areaM2": 0.83,
-          "price": 250,
+          "price": 0,
           "inStock": true
         },
         {
@@ -113,7 +113,7 @@
           "dimension": "202×41×15",
           "option": "كثافة 12",
           "areaM2": 0.83,
-          "price": 250,
+          "price": 0,
           "inStock": true
         },
         {
@@ -121,7 +121,7 @@
           "dimension": "202×41×15",
           "option": "كثافة 14",
           "areaM2": 0.83,
-          "price": 250,
+          "price": null,
           "inStock": true
         },
         {
@@ -129,7 +129,7 @@
           "dimension": "202×41×17",
           "option": "كثافة 8",
           "areaM2": 0.83,
-          "price": 250,
+          "price": 0,
           "inStock": true
         },
         {
@@ -137,7 +137,7 @@
           "dimension": "202×41×17",
           "option": "كثافة 10",
           "areaM2": 0.83,
-          "price": 250,
+          "price": null,
           "inStock": true
         },
         {
@@ -145,7 +145,7 @@
           "dimension": "202×41×17",
           "option": "كثافة 12",
           "areaM2": 0.83,
-          "price": 250,
+          "price": 0,
           "inStock": true
         },
         {
@@ -153,7 +153,7 @@
           "dimension": "202×41×17",
           "option": "كثافة 14",
           "areaM2": 0.83,
-          "price": 250,
+          "price": null,
           "inStock": true
         },
         {
@@ -161,7 +161,7 @@
           "dimension": "202×51×17",
           "option": "كثافة 8",
           "areaM2": 1.03,
-          "price": 250,
+          "price": 0,
           "inStock": true
         },
         {
@@ -169,7 +169,7 @@
           "dimension": "202×51×17",
           "option": "كثافة 10",
           "areaM2": 1.03,
-          "price": 250,
+          "price": 0,
           "inStock": true
         },
         {
@@ -177,7 +177,7 @@
           "dimension": "202×51×17",
           "option": "كثافة 12",
           "areaM2": 1.03,
-          "price": 250,
+          "price": 0,
           "inStock": true
         },
         {
@@ -185,7 +185,7 @@
           "dimension": "202×51×17",
           "option": "كثافة 14",
           "areaM2": 1.03,
-          "price": 250,
+          "price": 0,
           "inStock": true
         },
         {
@@ -193,7 +193,7 @@
           "dimension": "202×41×20",
           "option": "كثافة 8",
           "areaM2": 0.83,
-          "price": 250,
+          "price": 0,
           "inStock": true
         },
         {
@@ -201,7 +201,7 @@
           "dimension": "202×41×20",
           "option": "كثافة 10",
           "areaM2": 0.83,
-          "price": 250,
+          "price": 0,
           "inStock": true
         },
         {
@@ -209,7 +209,7 @@
           "dimension": "202×41×20",
           "option": "كثافة 12",
           "areaM2": 0.83,
-          "price": 250,
+          "price": 0,
           "inStock": true
         },
         {
@@ -217,7 +217,7 @@
           "dimension": "202×41×20",
           "option": "كثافة 14",
           "areaM2": 0.83,
-          "price": 250,
+          "price": 0,
           "inStock": true
         },
         {
@@ -225,7 +225,7 @@
           "dimension": "202×51×20",
           "option": "كثافة 8",
           "areaM2": 1.03,
-          "price": 250,
+          "price": null,
           "inStock": true
         },
         {
@@ -233,7 +233,7 @@
           "dimension": "202×51×20",
           "option": "كثافة 10",
           "areaM2": 1.03,
-          "price": 250,
+          "price": 0,
           "inStock": true
         },
         {
@@ -241,7 +241,7 @@
           "dimension": "202×51×20",
           "option": "كثافة 12",
           "areaM2": 1.03,
-          "price": 250,
+          "price": 0,
           "inStock": true
         },
         {
@@ -249,14 +249,14 @@
           "dimension": "202×51×20",
           "option": "كثافة 14",
           "areaM2": 1.03,
-          "price": 250,
+          "price": 0,
           "inStock": true
         }
       ]
     },
     {
       "id": "prod-insulation-panels",
-      "name": "ألواح عزل بين الجدران",
+      "name": "ألواح عزل بين الجدران سادة",
       "subtitle": "عزل حراري وصوتي متكامل للجدران والأسطح",
       "badge": "سماكات متعددة",
       "category": "ألواح عزل",
