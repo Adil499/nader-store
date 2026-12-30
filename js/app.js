@@ -153,6 +153,17 @@ function renderStoreMeta() {
 
   $('catalogVersionInfo').textContent = `آخر تحديث للكتالوج: ${formatArabicDate(updatedAt)} (الإصدار ${version || '1'})`;
 
+  const dlMeta = $('catalogDownloadMeta');
+  if (dlMeta) {
+    const pricedCount = activeProducts.flatMap((p) => p.variants || []).filter((v) => hasVisiblePrice(v, store)).length;
+    const priceNote = pricedCount > 0 ? `شاملاً ${pricedCount} سعراً محدثاً` : 'بنظام طلب عرض سعر';
+    dlMeta.textContent = `يتضمن ${activeProducts.length} منتجات رئيسية و ${totalVariants} مقاساً وكثافة (${priceNote}) — آخر تحديث: ${formatArabicDate(updatedAt)}.`;
+  }
+  const pdfBtn = $('btnOpenPdfCatalog');
+  if (pdfBtn && state.source === 'preview') {
+    pdfBtn.href = 'catalog.html?preview=local';
+  }
+
   if (state.source === 'preview') {
     $('previewStrip').classList.add('visible');
   }
@@ -744,6 +755,40 @@ function bindEvents() {
     if (!btn) return;
     addToCart(btn.dataset.quickAddPid, btn.dataset.quickAddVid, 10);
   });
+
+  // Download Store Catalog as Excel CSV
+  const btnCsv = $('btnDownloadCsvCatalog');
+  if (btnCsv) {
+    btnCsv.addEventListener('click', () => {
+      const { store, products, version } = state.catalog;
+      const headers = ['المنتج', 'التصنيف', 'المقاس (سم)', 'الكثافة / السماكة', 'التغطية (م²)', 'الحالة', 'السعر'];
+      const rows = [];
+      for (const p of (products || []).filter((x) => x.active !== false)) {
+        for (const v of p.variants || []) {
+          const priced = hasVisiblePrice(v, store);
+          rows.push([
+            p.name,
+            p.category || '',
+            v.dimension,
+            v.option,
+            v.areaM2 ?? 1,
+            v.inStock !== false ? 'متوفر' : 'غير متوفر',
+            priced ? formatMoney(v.price, store) : (store.priceHiddenLabel || 'اطلب عرض سعر')
+          ]);
+        }
+      }
+      const csv = '\uFEFF' + [headers, ...rows]
+        .map((r) => r.map((c) => `"${String(c ?? '').replace(/"/g, '""')}"`).join(','))
+        .join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `alnader-catalog-${version || 'latest'}.csv`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+      showToast('تم تحميل جدول المقاسات والأسعار (Excel / CSV) ✓');
+    });
+  }
 
   // Calculator bindings
   $('calcProduct').addEventListener('change', populateCalcDimensions);

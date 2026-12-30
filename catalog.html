@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الكتالوج الرسمي | النادر للعزل والبناء</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Tajawal', 'Cairo', system-ui, sans-serif;
+      background: #E2E8F0;
+      color: #0F172A;
+      line-height: 1.6;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    h1, h2, h3, h4, button, a { font-family: 'Cairo', 'Tajawal', system-ui, sans-serif; }
+
+    /* Top Sticky Action Bar (Hidden in Print/PDF) */
+    .catalog-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #0F172A;
+      color: #fff;
+      border-bottom: 2px solid #F59E0B;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tbtn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      transition: filter 0.16s;
+    }
+    .tbtn:hover { filter: brightness(1.07); }
+    .tbtn-amber { background: linear-gradient(135deg, #F59E0B, #D97706); color: #090E1A; }
+    .tbtn-green { background: #16A34A; color: #fff; }
+    .tbtn-ghost { background: rgba(255,255,255,0.12); color: #fff; }
+
+    /* A4 Brochure Sheet */
+    .sheet {
+      width: min(860px, calc(100% - 24px));
+      margin: 22px auto 40px;
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 18px 48px rgba(15, 23, 42, 0.14);
+      overflow: hidden;
+    }
+
+    /* Brochure Cover Header */
+    .brochure-header {
+      background:
+        radial-gradient(circle at 12% 20%, rgba(245, 158, 11, 0.2), transparent 45%),
+        linear-gradient(145deg, #090E1A, #0F172A 65%, #1E293B);
+      color: #fff;
+      padding: 30px 32px;
+      border-bottom: 4px solid #F59E0B;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .bh-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .bh-brand img {
+      width: 62px;
+      height: 62px;
+      flex-shrink: 0;
+    }
+    .bh-brand h1 {
+      font-size: 1.65rem;
+      font-weight: 900;
+      line-height: 1.2;
+    }
+    .bh-brand .sub {
+      color: #FBBF24;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+    .bh-meta {
+      text-align: left;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-size: 0.84rem;
+    }
+    .bh-meta div { margin-bottom: 3px; }
+    .bh-meta strong { color: #FBBF24; }
+
+    .brochure-body {
+      padding: 26px 30px 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+    }
+
+    .intro-strip {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-right: 4px solid #F59E0B;
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 0.92rem;
+      color: #334155;
+      font-weight: 600;
+    }
+
+    /* Product Block */
+    .cat-product {
+      border: 1.5px solid #E2E8F0;
+      border-radius: 16px;
+      overflow: hidden;
+      break-inside: avoid;
+    }
+    .cat-prod-head {
+      display: grid;
+      grid-template-columns: 185px 1fr;
+      gap: 18px;
+      padding: 18px;
+      background: #F8FAFC;
+      border-bottom: 1px solid #E2E8F0;
+      align-items: center;
+    }
+    .cat-prod-img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid #CBD5E1;
+      background: #fff;
+    }
+    .cat-badge {
+      display: inline-block;
+      background: #FEF3C7;
+      color: #92400E;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+    .cat-prod-title {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: #0F172A;
+    }
+    .cat-prod-sub {
+      font-size: 0.86rem;
+      color: #475569;
+      margin-bottom: 6px;
+    }
+    .cat-prod-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px 12px;
+      list-style: none;
+      font-size: 0.8rem;
+      color: #334155;
+      font-weight: 600;
+      margin-top: 6px;
+    }
+    .cat-prod-features li::before {
+      content: '✓ ';
+      color: #D97706;
+      font-weight: 900;
+    }
+
+    /* Spec Table */
+    .cat-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .cat-table th {
+      background: #0F172A;
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-align: right;
+      padding: 9px 12px;
+    }
+    .cat-table td {
+      padding: 8px 12px;
+      border-bottom: 1px solid #F1F5F9;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: #1E293B;
+    }
+    .cat-table tr:nth-child(even) td {
+      background: #FAFAFA;
+    }
+    .dim-cell {
+      direction: ltr;
+      display: inline-block;
+      font-weight: 800;
+      color: #0F172A;
+    }
+    .stock-yes { color: #15803D; font-weight: 800; font-size: 0.8rem; }
+    .stock-no { color: #DC2626; font-weight: 800; font-size: 0.8rem; }
+    .price-strong { font-weight: 900; color: #0F172A; }
+    .price-quote { color: #B45309; font-weight: 700; font-size: 0.8rem; }
+
+    /* Branches Footer inside Brochure */
+    .cat-footer {
+      background: #0F172A;
+      color: #E2E8F0;
+      padding: 22px 30px;
+      break-inside: avoid;
+    }
+    .cat-branches-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .cat-branch {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.84rem;
+    }
+    .cat-branch strong {
+      display: block;
+      color: #FBBF24;
+      font-size: 0.92rem;
+      margin-bottom: 4px;
+    }
+    .cat-foot-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      font-size: 0.8rem;
+      color: #94A3B8;
+    }
+
+    @media (max-width: 680px) {
+      .sheet { width: 100%; margin: 0; border-radius: 0; }
+      .brochure-header { padding: 20px 16px; }
+      .brochure-body { padding: 16px; gap: 18px; }
+      .cat-prod-head { grid-template-columns: 1fr; padding: 14px; gap: 12px; }
+      .cat-prod-features { grid-template-columns: 1fr; }
+      .bh-meta { width: 100%; text-align: right; }
+      .cat-footer { padding: 18px 16px; }
+      .toolbar-actions { width: 100%; }
+      .toolbar-actions .tbtn { flex: 1; font-size: 0.8rem; padding: 9px 8px; }
+    }
+
+    @page {
+      size: A4;
+      margin: 10mm;
+    }
+    @media print {
+      body { background: #fff; }
+      .catalog-toolbar { display: none !important; }
+      .sheet {
+        width: 100%;
+        margin: 0;
+        box-shadow: none;
+        border-radius: 0;
+      }
+      .cat-product { break-inside: auto; }
+      .cat-prod-head { break-inside: avoid; }
+      .cat-table tr { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="catalog-toolbar">
+    <div class="toolbar-left">
+      <a href="index.html" class="tbtn tbtn-ghost">← العودة للمتجر</a>
+      <span style="font-size:0.86rem; font-weight:800; color:#FBBF24;">الكتالوج الرسمي المحدّث تلقائياً</span>
+    </div>
+    <div class="toolbar-actions">
+      <button id="btnPrintPdf" type="button" class="tbtn tbtn-amber">📄 حفظ كملف PDF / طباعة</button>
+      <button id="btnDownloadCsv" type="button" class="tbtn tbtn-ghost">📊 تحميل Excel (CSV)</button>
+      <a id="btnShareWa" href="#" target="_blank" rel="noopener" class="tbtn tbtn-green">💬 مشاركة واتساب</a>
+    </div>
+  </div>
+
+  <article class="sheet">
+    <header class="brochure-header">
+      <div class="bh-brand">
+        <img src="assets/favicon.svg" alt="شعار المتجر" />
+        <div>
+          <h1 id="catStoreName">النادر للعزل والبناء</h1>
+          <div id="catStoreTagline" class="sub">الحل العملي والسريع للبناء والتشطيب</div>
+        </div>
+      </div>
+      <div class="bh-meta">
+        <div>رقم الإصدار: <strong id="catVersion">—</strong></div>
+        <div>تاريخ التحديث: <strong id="catUpdated">—</strong></div>
+        <div>اتصال وواتساب: <strong id="catPhone" dir="ltr">0933969957</strong></div>
+      </div>
+    </header>
+
+    <div class="brochure-body">
+      <div id="catIntro" class="intro-strip">
+        عزل حراري وصوتي أفضل، وزن أخف على الهيكل الإنشائي، وسهولة وسرعة أكبر بالتنفيذ والتطيين.
+      </div>
+      <div id="catProductsList" style="display:flex; flex-direction:column; gap:22px;"></div>
+    </div>
+
+    <footer class="cat-footer">
+      <div id="catBranches" class="cat-branches-grid"></div>
+      <div class="cat-foot-bottom">
+        <span id="catFooterRights">© النادر للعزل والبناء — جميع الحقوق محفوظة</span>
+        <span id="catStoreUrl" dir="ltr"></span>
+      </div>
+    </footer>
+  </article>
+
+  <script type="module">
+    import {
+      loadCatalog,
+      resolveImageUrl,
+      hasVisiblePrice,
+      formatMoney,
+      formatArabicDate,
+      escapeHtml
+    } from './js/store-core.js';
+
+    const $ = (id) => document.getElementById(id);
+
+    function downloadCatalogCsv(catalog) {
+      const store = catalog.store;
+      const headers = ['المنتج', 'التصنيف', 'المقاس (سم)', 'الكثافة / السماكة', 'التغطية (م²)', 'الحالة', 'السعر'];
+      const rows = [];
+      for (const p of (catalog.products || []).filter((x) => x.active !== false)) {
+        for (const v of p.variants || []) {
+          const priced = hasVisiblePrice(v, store);
+          rows.push([
+            p.name,
+            p.category || '',
+            v.dimension,
+            v.option,
+            v.areaM2 ?? 1,
+            v.inStock !== false ? 'متوفر' : 'غير متوفر',
+            priced ? formatMoney(v.price, store) : (store.priceHiddenLabel || 'اطلب عرض سعر')
+          ]);
+        }
+      }
+      const csv = '\uFEFF' + [headers, ...rows]
+        .map((r) => r.map((c) => `"${String(c ?? '').replace(/"/g, '""')}"`).join(','))
+        .join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `catalog-${catalog.version || 'latest'}.csv`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
+    async function init() {
+      const { catalog } = await loadCatalog({ allowLocalPreview: true });
+      const { store, branches, products } = catalog;
+      const activeProducts = (products || []).filter((p) => p.active !== false);
+
+      document.title = `كتالوج ${store.name} — الإصدار ${catalog.version || ''}`;
+      $('catStoreName').textContent = store.name;
+      $('catStoreTagline').textContent = store.tagline || '';
+      $('catVersion').textContent = catalog.version || '1.0';
+      $('catUpdated').textContent = formatArabicDate(catalog.updatedAt);
+      $('catPhone').textContent = store.phoneDisplay || '0933969957';
+      $('catIntro').textContent = store.heroSubtitle || store.tagline || '';
+      $('catFooterRights').textContent = `© ${new Date().getFullYear()} ${store.name} — كتالوج محدث تلقائياً`;
+
+      const storeUrl = window.location.origin.startsWith('http')
+        ? `${window.location.origin}${window.location.pathname.replace(/catalog\.html$/, '')}`
+        : 'https://adil499.github.io/nader-store/';
+      $('catStoreUrl').textContent = storeUrl;
+
+      const shareMsg = `تصفّح الكتالوج الرسمي المحدّث لـ ${store.name} (جميع المقاسات والكثافات والأسعار):\n${window.location.href}`;
+      $('btnShareWa').href = `https://wa.me/?text=${encodeURIComponent(shareMsg)}`;
+
+      $('catProductsList').innerHTML = activeProducts.map((p) => {
+        const img = resolveImageUrl(p.images?.[0]);
+        return `
+          <section class="cat-product">
+            <div class="cat-prod-head">
+              <img src="${escapeHtml(img)}" alt="${escapeHtml(p.name)}" class="cat-prod-img" />
+              <div>
+                ${p.category ? `<span class="cat-badge">${escapeHtml(p.category)}</span>` : ''}
+                <h2 class="cat-prod-title">${escapeHtml(p.name)}</h2>
+                ${p.subtitle ? `<div class="cat-prod-sub">${escapeHtml(p.subtitle)}</div>` : ''}
+                <p style="font-size:0.84rem; color:#334155;">${escapeHtml(p.description || '')}</p>
+                ${(p.features && p.features.length) ? `
+                  <ul class="cat-prod-features">
+                    ${p.features.map((f) => `<li>${escapeHtml(f)}</li>`).join('')}
+                  </ul>
+                ` : ''}
+              </div>
+            </div>
+
+            <table class="cat-table">
+              <thead>
+                <tr>
+                  <th>المقاس (سم)</th>
+                  <th>${escapeHtml(p.secondaryAttrLabel || 'الكثافة / السماكة')}</th>
+                  <th>التغطية / ${escapeHtml(p.unitLabel || 'قطعة')}</th>
+                  <th>التوفّر</th>
+                  <th>السعر</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${(p.variants || []).map((v) => {
+                  const priced = hasVisiblePrice(v, store);
+                  const inStock = v.inStock !== false;
+                  return `
+                    <tr>
+                      <td><span class="dim-cell">${escapeHtml(v.dimension)}</span></td>
+                      <td>${escapeHtml(v.option)}</td>
+                      <td>${Number(v.areaM2 || 1)} م²</td>
+                      <td><span class="${inStock ? 'stock-yes' : 'stock-no'}">${inStock ? '● متوفر' : '● غير متوفر'}</span></td>
+                      <td>${priced ? `<span class="price-strong">${escapeHtml(formatMoney(v.price, store))}</span>` : `<span class="price-quote">${escapeHtml(store.priceHiddenLabel || 'عند الطلب')}</span>`}</td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </section>
+        `;
+      }).join('');
+
+      $('catBranches').innerHTML = (branches || []).map((b) => `
+        <div class="cat-branch">
+          <strong>📍 ${escapeHtml(b.name)}</strong>
+          <div>${escapeHtml(b.address)}</div>
+          <div dir="ltr" style="text-align:right; margin-top:4px; color:#CBD5E1;">📞 ${escapeHtml(b.phone || store.phoneDisplay)}</div>
+        </div>
+      `).join('');
+
+      $('btnPrintPdf').addEventListener('click', () => window.print());
+      $('btnDownloadCsv').addEventListener('click', () => downloadCatalogCsv(catalog));
+
+      if (new URLSearchParams(window.location.search).get('autoprint') === '1') {
+        setTimeout(() => window.print(), 450);
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
