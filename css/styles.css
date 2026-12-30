@@ -1768,6 +1768,78 @@ img {
   object-fit: cover;
 }
 
+/* ===== Hidden 2-Stage Secret Gate Modal ===== */
+.secret-gate-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1600;
+  background: rgba(9, 14, 26, 0.72);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease;
+}
+
+.secret-gate-modal.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.secret-gate-card {
+  width: min(390px, 100%);
+  background: #fff;
+  border-radius: 22px;
+  padding: 28px 24px;
+  text-align: center;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  border: 1.5px solid var(--slate-200);
+  transform: scale(0.95);
+  transition: transform 0.22s ease;
+}
+
+.secret-gate-modal.open .secret-gate-card {
+  transform: scale(1);
+}
+
+.secret-gate-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: var(--amber-100);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.7rem;
+  margin: 0 auto 14px;
+}
+
+.secret-gate-card h3 {
+  font-size: 1.2rem;
+  font-weight: 900;
+  color: var(--slate-900);
+  margin-bottom: 8px;
+}
+
+.secret-gate-card p {
+  font-size: 0.94rem;
+  color: var(--slate-600);
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+/* Blends completely with normal text — only the owner knows it's clickable */
+.secret-word {
+  color: inherit;
+  font-weight: inherit;
+  text-decoration: none;
+  cursor: text;
+  user-select: none;
+}
+
 /* ===== Responsive ===== */
 @media (max-width: 980px) {
   .hero-grid,
@@ -1831,8 +1903,16 @@ img {
   }
 
   .nav-inner {
-    height: 62px;
+    height: auto;
+    min-height: 62px;
+    padding-block: 8px;
     gap: 10px;
+  }
+
+  .brand-lockup {
+    gap: 9px;
+    min-width: 0;
+    flex: 1;
   }
 
   .brand-icon {
@@ -1840,26 +1920,30 @@ img {
     height: 38px;
   }
 
+  .brand-text {
+    min-width: 0;
+  }
+
   .brand-text strong {
-    font-size: 1rem;
+    font-size: 0.96rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .brand-text span {
-    font-size: 0.65rem;
+    font-size: 0.62rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .btn-cart-trigger {
     padding: 8px 12px;
     font-size: 0.84rem;
     border-radius: 11px;
-  }
-
-  .btn-admin-link {
-    padding: 8px 10px;
-  }
-
-  .btn-admin-link span {
-    display: none;
+    white-space: nowrap;
+    flex-shrink: 0;
   }
 
   .section {

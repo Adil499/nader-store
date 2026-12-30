@@ -858,6 +858,59 @@ function bindEvents() {
     }
   });
 
+  // Hidden 2-Stage Admin Entry Gate
+  const openSecretGate = () => {
+    $('secretGateModal').classList.add('open');
+  };
+  const closeSecretGate = () => {
+    $('secretGateModal').classList.remove('open');
+  };
+
+  // Stage 1A: Tap brand logo 5 times within 2.5 seconds
+  let logoTapCount = 0;
+  let logoTapTimer = null;
+  const brandTrigger = $('brandSecretTrigger');
+  if (brandTrigger) {
+    brandTrigger.addEventListener('click', (e) => {
+      logoTapCount += 1;
+      clearTimeout(logoTapTimer);
+      if (logoTapCount >= 5) {
+        e.preventDefault();
+        logoTapCount = 0;
+        openSecretGate();
+        return;
+      }
+      if (logoTapCount > 1) e.preventDefault();
+      logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 2200);
+    });
+  }
+
+  // Stage 1B: Tap the copyright symbol © in the footer 3 times
+  let dotTapCount = 0;
+  let dotTapTimer = null;
+  const footerDot = $('footerSecretDot');
+  if (footerDot) {
+    footerDot.addEventListener('click', () => {
+      dotTapCount += 1;
+      clearTimeout(dotTapTimer);
+      if (dotTapCount >= 3) {
+        dotTapCount = 0;
+        openSecretGate();
+        return;
+      }
+      dotTapTimer = setTimeout(() => { dotTapCount = 0; }, 2000);
+    });
+  }
+
+  // Stage 2: Decoy modal — "رجوع" closes it, clicking the hidden phrase "لا تضغط" enters admin.html
+  $('btnCloseSecretGate').addEventListener('click', closeSecretGate);
+  $('secretGateModal').addEventListener('click', (e) => {
+    if (e.target === $('secretGateModal')) closeSecretGate();
+  });
+  $('secretAdminWord').addEventListener('click', () => {
+    window.location.href = 'admin.html';
+  });
+
   // Live Update Refresh Button
   $('btnRefreshNow').addEventListener('click', () => {
     if (state.pendingRemoteCatalog) {
