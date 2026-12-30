@@ -291,8 +291,15 @@ function renderSettingsTab() {
   $('setPriceHiddenLabel').value = s.priceHiddenLabel || '';
 
   const gh = getGitHubConfig();
-  $('ghOwner').value = gh.owner || '';
-  $('ghRepo').value = gh.repo || '';
+  let defaultOwner = gh.owner || '';
+  let defaultRepo = gh.repo || '';
+  if (!defaultOwner && window.location.hostname.endsWith('.github.io')) {
+    defaultOwner = window.location.hostname.replace('.github.io', '');
+    const seg = window.location.pathname.split('/').filter(Boolean)[0];
+    if (!defaultRepo && seg) defaultRepo = seg;
+  }
+  $('ghOwner').value = defaultOwner;
+  $('ghRepo').value = defaultRepo;
   $('ghBranch').value = gh.branch || 'main';
   $('ghToken').value = gh.token || '';
 
