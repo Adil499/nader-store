@@ -964,6 +964,17 @@ function bindEvents() {
     window.location.href = 'admin.html';
   });
 
+  // Spam-protected developer contact link (assembled at runtime, not plain in HTML)
+  const devLink = $('devContactLink');
+  if (devLink) {
+    const devUser = ['adel', 'homs', '49'].join('');
+    const devHost = ['gmail', 'com'].join('.');
+    const devAddr = `${devUser}@${devHost}`;
+    const subject = encodeURIComponent('استفسار عن تصميم وتطوير متجر إلكتروني');
+    devLink.href = `mailto:${devAddr}?subject=${subject}`;
+    devLink.title = devAddr;
+  }
+
   // Live Update Refresh Button
   $('btnRefreshNow').addEventListener('click', () => {
     if (state.pendingRemoteCatalog) {

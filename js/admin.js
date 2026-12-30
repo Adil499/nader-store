@@ -1088,6 +1088,15 @@ function bindEvents() {
   const mobilePubBtn = $('btnMobilePublish');
   if (mobilePubBtn) mobilePubBtn.addEventListener('click', runPublishFlow);
 
+  // Spam-protected developer support email link
+  const adminDevLink = $('adminDevContactLink');
+  if (adminDevLink) {
+    const devAddr = `${['adel', 'homs', '49'].join('')}@${['gmail', 'com'].join('.')}`;
+    const subject = encodeURIComponent('دعم فني — متجر النادر للعزل والبناء');
+    adminDevLink.href = `mailto:${devAddr}?subject=${subject}`;
+    adminDevLink.title = devAddr;
+  }
+
   // Manual JSON Export / Import / Reset
   $('btnDownloadJson').addEventListener('click', () => {
     state.catalog.version = generateVersionStamp();

@@ -1348,6 +1348,46 @@ img {
   color: var(--slate-400);
 }
 
+.footer-dev-credit {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 0.8rem;
+  color: var(--slate-400);
+}
+
+.footer-dev-credit strong {
+  color: var(--slate-200);
+}
+
+.dev-sep {
+  opacity: 0.4;
+}
+
+.dev-contact-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(245, 158, 11, 0.32);
+  color: var(--amber-400);
+  font-weight: 700;
+  font-size: 0.78rem;
+  transition: all 0.2s;
+}
+
+.dev-contact-pill:hover {
+  background: rgba(245, 158, 11, 0.16);
+  border-color: var(--amber-400);
+}
+
 /* ===== Cart Drawer ===== */
 .drawer-backdrop {
   position: fixed;
