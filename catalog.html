@@ -2,7 +2,8 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0F172A" />
   <title>الوكيل الحصري لبيع الاستربور للفلين المثقّب — الكتالوج الرسمي</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -30,7 +31,7 @@
       background: #0F172A;
       color: #fff;
       border-bottom: 2px solid #F59E0B;
-      padding: 10px 16px;
+      padding: 10px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -45,7 +46,7 @@
     .toolbar-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       flex-wrap: wrap;
     }
     .tbtn {
@@ -55,12 +56,13 @@
       gap: 6px;
       border: none;
       border-radius: 10px;
-      padding: 9px 14px;
-      font-size: 0.86rem;
+      padding: 9px 13px;
+      font-size: 0.84rem;
       font-weight: 800;
       cursor: pointer;
       text-decoration: none;
       transition: filter 0.16s, opacity 0.16s;
+      white-space: nowrap;
     }
     .tbtn:hover { filter: brightness(1.07); }
     .tbtn:disabled { opacity: 0.7; cursor: wait; }
@@ -143,7 +145,7 @@
       font-weight: 600;
     }
 
-    /* Product Block */
+    /* Product Block (Desktop A4) */
     .cat-product {
       border: 1.5px solid #E2E8F0;
       border-radius: 16px;
@@ -204,7 +206,7 @@
       font-weight: 900;
     }
 
-    /* Spec Table */
+    /* Desktop Spec Table */
     .cat-table {
       width: 100%;
       border-collapse: collapse;
@@ -224,19 +226,109 @@
       font-weight: 600;
       color: #1E293B;
     }
-    .cat-table tr:nth-child(even) td {
-      background: #FAFAFA;
-    }
-    .dim-cell {
-      direction: ltr;
-      display: inline-block;
-      font-weight: 800;
-      color: #0F172A;
-    }
+    .cat-table tr:nth-child(even) td { background: #FAFAFA; }
+    .dim-cell { direction: ltr; display: inline-block; font-weight: 800; color: #0F172A; }
     .stock-yes { color: #15803D; font-weight: 800; font-size: 0.78rem; }
     .stock-no { color: #DC2626; font-weight: 800; font-size: 0.78rem; }
     .price-strong { font-weight: 900; color: #0F172A; }
     .price-quote { color: #B45309; font-weight: 700; font-size: 0.78rem; }
+
+    /* ===== Mobile Big-Font Grouped Cards (Shown on phone browsers + Mobile PDF Mode!) ===== */
+    .mobile-dim-cards {
+      display: none;
+      padding: 12px;
+      flex-direction: column;
+      gap: 12px;
+      background: #F8FAFC;
+    }
+    .m-dim-card {
+      background: #fff;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 15px;
+      overflow: hidden;
+    }
+    .m-dim-head {
+      background: #0F172A;
+      color: #fff;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .m-dim-title {
+      font-size: 1.08rem;
+      font-weight: 900;
+      direction: ltr;
+    }
+    .m-dim-prod-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #FBBF24;
+    }
+    .m-dim-area {
+      background: rgba(255,255,255,0.14);
+      color: #F8FAFC;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .m-dim-grid {
+      padding: 10px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+    }
+    .m-var-tile {
+      background: #F8FAFC;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 10px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .m-var-tile.out-stock {
+      background: #FFF5F5;
+      border-color: #FECACA;
+    }
+    .m-var-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+    .m-var-opt {
+      font-size: 0.94rem;
+      font-weight: 900;
+      color: #0F172A;
+    }
+    .m-var-stock {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .m-var-stock.yes { background: #DCFCE7; color: #15803D; }
+    .m-var-stock.no { background: #FEE2E2; color: #DC2626; }
+    .m-var-price {
+      font-size: 1.18rem;
+      font-weight: 900;
+      color: #0F172A;
+      direction: ltr;
+      text-align: right;
+    }
+    .m-var-quote {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #B45309;
+      background: #FEF3C7;
+      padding: 4px 8px;
+      border-radius: 8px;
+      text-align: center;
+    }
 
     /* Branches Footer inside Brochure */
     .cat-footer {
@@ -245,9 +337,7 @@
       padding: 18px 24px;
       border-radius: 14px;
     }
-    .sheet > .cat-footer {
-      border-radius: 0;
-    }
+    .sheet > .cat-footer { border-radius: 0; }
     .cat-branches-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -279,7 +369,6 @@
       color: #94A3B8;
     }
 
-    /* PDF block caption for continued tables */
     .cont-caption {
       background: #F1F5F9;
       color: #0F172A;
@@ -307,24 +396,33 @@
     }
     .toast.visible { transform: translateX(-50%) translateY(0); }
 
+    /* MOBILE_WEB_MEDIA_START */
     @media (max-width: 680px) {
       .sheet { width: 100%; margin: 0; border-radius: 0; }
       .brochure-header { padding: 20px 16px; }
-      .brochure-body { padding: 16px; gap: 18px; }
+      .bh-brand h1 { font-size: 1.28rem; }
+      .brochure-body { padding: 14px; gap: 16px; }
       .cat-prod-head { grid-template-columns: 1fr; padding: 14px; gap: 12px; }
-      .cat-prod-features { grid-template-columns: 1fr; }
+      .cat-prod-title { font-size: 1.25rem; }
+      .cat-prod-features { grid-template-columns: 1fr; font-size: 0.86rem; }
+      .cat-table { display: none; }
+      .mobile-dim-cards { display: flex; }
       .cat-branches-grid { grid-template-columns: 1fr; }
-      .bh-meta { width: 100%; text-align: right; }
+      .bh-meta { width: 100%; text-align: right; font-size: 0.88rem; }
       .cat-footer { padding: 18px 16px; }
-      .toolbar-actions { width: 100%; }
-      .toolbar-actions .tbtn { flex: 1; font-size: 0.8rem; padding: 9px 8px; }
+      .toolbar-actions { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+      .toolbar-actions .tbtn { width: 100%; font-size: 0.8rem; padding: 10px 8px; }
+      .toolbar-actions #btnDownloadMobilePdf { grid-column: 1 / -1; font-size: 0.9rem; padding: 11px; }
     }
+    /* MOBILE_WEB_MEDIA_END */
 
     @page { size: A4; margin: 10mm; }
     @media print {
       body { background: #fff; }
       .catalog-toolbar, .toast { display: none !important; }
       .sheet { width: 100%; margin: 0; box-shadow: none; border-radius: 0; }
+      .cat-table { display: table !important; }
+      .mobile-dim-cards { display: none !important; }
     }
   </style>
 </head>
@@ -333,11 +431,11 @@
   <div class="catalog-toolbar">
     <div class="toolbar-left">
       <a href="index.html" class="tbtn tbtn-ghost">← العودة للمتجر</a>
-      <span style="font-size:0.86rem; font-weight:800; color:#FBBF24;">الكتالوج الرسمي المحدّث تلقائياً</span>
+      <span style="font-size:0.86rem; font-weight:800; color:#FBBF24;">الكتالوج الرسمي</span>
     </div>
     <div class="toolbar-actions">
-      <button id="btnDownloadPdf" type="button" class="tbtn tbtn-amber">⬇ تنزيل ملف PDF مباشرة</button>
-      <button id="btnPrintFallback" type="button" class="tbtn tbtn-ghost">🖨️ طباعة</button>
+      <button id="btnDownloadMobilePdf" type="button" class="tbtn tbtn-amber">📱 تنزيل PDF للجوال (خط كبير وواضح)</button>
+      <button id="btnDownloadA4Pdf" type="button" class="tbtn tbtn-ghost">🖨️ تنزيل PDF للطباعة (A4)</button>
       <button id="btnDownloadCsv" type="button" class="tbtn tbtn-ghost">📊 Excel</button>
       <a id="btnShareWa" href="#" target="_blank" rel="noopener" class="tbtn tbtn-green">💬 واتساب</a>
     </div>
@@ -409,7 +507,7 @@
       el.textContent = msg;
       el.classList.add('visible');
       clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => el.classList.remove('visible'), 3200);
+      showToast._t = setTimeout(() => el.classList.remove('visible'), 3400);
     }
 
     async function imageToDataUrl(src) {
@@ -422,6 +520,16 @@
         reader.onerror = reject;
         reader.readAsDataURL(blob);
       });
+    }
+
+    function groupVariantsByDimension(variants) {
+      const map = new Map();
+      for (const v of variants || []) {
+        const dim = v.dimension || 'قياسي';
+        if (!map.has(dim)) map.set(dim, []);
+        map.get(dim).push(v);
+      }
+      return Array.from(map.entries());
     }
 
     function buildTableRowsHtml(variants, store) {
@@ -448,7 +556,7 @@
             ${p.category ? `<span class="cat-badge">${escapeHtml(p.category)}</span>` : ''}
             <h2 class="cat-prod-title">${escapeHtml(p.name)}</h2>
             ${p.subtitle ? `<div class="cat-prod-sub">${escapeHtml(p.subtitle)}</div>` : ''}
-            <p style="font-size:0.82rem; color:#334155;">${escapeHtml(p.description || '')}</p>
+            <p style="font-size:0.84rem; color:#334155;">${escapeHtml(p.description || '')}</p>
             ${(p.features && p.features.length) ? `
               <ul class="cat-prod-features">
                 ${p.features.map((f) => `<li>${escapeHtml(f)}</li>`).join('')}
@@ -476,20 +584,65 @@
       `;
     }
 
-    // Exact A4 RTL-safe PDF Generator using isolated 794px desktop iframe + native browser SVG rendering (html-to-image) + jsPDF
-    async function generateAndDownloadPdf() {
-      const btn = $('btnDownloadPdf');
-      const origText = btn.textContent;
+    function buildSingleDimensionCardHtml(productName, dim, vars, store, showProdLabel = false) {
+      const area = Number(vars[0]?.areaM2 || 1);
+      return `
+        <div class="m-dim-card">
+          <div class="m-dim-head">
+            <div>
+              ${showProdLabel ? `<div class="m-dim-prod-tag">${escapeHtml(productName)}</div>` : ''}
+              <div class="m-dim-title">${escapeHtml(dim)} سم</div>
+            </div>
+            <span class="m-dim-area">تغطية ${area} م²</span>
+          </div>
+          <div class="m-dim-grid">
+            ${vars.map((v) => {
+              const priced = hasVisiblePrice(v, store);
+              const inStock = v.inStock !== false;
+              return `
+                <div class="m-var-tile ${inStock ? '' : 'out-stock'}">
+                  <div class="m-var-top">
+                    <span class="m-var-opt">${escapeHtml(v.option)}</span>
+                    <span class="m-var-stock ${inStock ? 'yes' : 'no'}">${inStock ? 'متوفر' : 'نفد'}</span>
+                  </div>
+                  ${priced
+                    ? `<div class="m-var-price">${escapeHtml(formatMoney(v.price, store))}</div>`
+                    : `<div class="m-var-quote">اطلب عرض سعر</div>`
+                  }
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function buildMobileDimCardsHtml(p, store) {
+      const groups = groupVariantsByDimension(p.variants);
+      return `
+        <div class="mobile-dim-cards">
+          ${groups.map(([dim, vars]) => buildSingleDimensionCardHtml(p.name, dim, vars, store, false)).join('')}
+        </div>
+      `;
+    }
+
+    // Shared Sandbox PDF Renderer Engine (supports both 'mobile' huge-font portrait PDF and 'a4' print PDF!)
+    async function exportPdf(mode = 'mobile') {
+      const mobileBtn = $('btnDownloadMobilePdf');
+      const a4Btn = $('btnDownloadA4Pdf');
+      const activeBtn = mode === 'mobile' ? mobileBtn : a4Btn;
+      const origText = activeBtn.textContent;
 
       if (!window.htmlToImage || !window.jspdf?.jsPDF) {
-        showToast('تعذر تحميل محرك PDF — سيتم فتح نافذة الطباعة والحفظ كـ PDF');
+        showToast('تعذر تحميل محرك PDF — سيتم فتح خيار الطباعة');
         window.print();
         return;
       }
 
-      btn.disabled = true;
-      btn.textContent = '⏳ جاري تجهيز ملف PDF...';
-      showToast('جاري توليد ملف PDF بمقاس A4 كامل...');
+      mobileBtn.disabled = true;
+      a4Btn.disabled = true;
+      activeBtn.textContent = mode === 'mobile' ? '⏳ جاري تجهيز كتالوج الجوال...' : '⏳ جاري تجهيز كتالوج A4...';
+      showToast(mode === 'mobile' ? 'جاري توليد ملف PDF مخصّص للجوال بخط كبير وواضح...' : 'جاري توليد ملف PDF للطباعة بمقاس A4...');
 
       let sandboxIframe = null;
       try {
@@ -501,7 +654,6 @@
         const { store, branches, products } = catalog;
         const activeProducts = (products || []).filter((p) => p.active !== false);
 
-        // Pre-inline all product images as base64 data URLs so SVG foreignObject always renders them cleanly
         const productDataUrls = {};
         for (const p of activeProducts) {
           const src = resolveImageUrl(p.images?.[0]);
@@ -512,16 +664,77 @@
           }
         }
 
-        // Create an isolated 794px-wide LTR-anchored iframe so mobile viewport width NEVER clips or shifts RTL coordinates
-        const RENDER_W = 794;
+        const isMobilePdf = mode === 'mobile';
+        const RENDER_W = isMobilePdf ? 430 : 794;
+        const pageW = isMobilePdf ? 118 : 210;
+        const pageH = isMobilePdf ? 215 : 297;
+        const marginX = isMobilePdf ? 5 : 8;
+        const marginTop = isMobilePdf ? 5 : 8;
+        const marginBottom = isMobilePdf ? 9 : 12;
+        const contentW = pageW - marginX * 2;
+        const maxY = pageH - marginBottom;
+
         sandboxIframe = document.createElement('iframe');
         sandboxIframe.setAttribute('aria-hidden', 'true');
         sandboxIframe.style.cssText = `position:fixed; left:0; top:0; width:${RENDER_W}px; height:1400px; border:0; opacity:0.001; pointer-events:none; z-index:-9999;`;
         document.body.appendChild(sandboxIframe);
 
         const idoc = sandboxIframe.contentDocument;
-        const baseCss = $('catalogStyles').textContent
-          .replace(/@media\s*\(max-width:[^}]+\{[\s\S]*?\n\s*\}/g, ''); // strip mobile overrides inside A4 PDF sandbox!
+        const rawCss = $('catalogStyles').textContent;
+        const mStart = rawCss.indexOf('/* MOBILE_WEB_MEDIA_START */');
+        const mEnd = rawCss.indexOf('/* MOBILE_WEB_MEDIA_END */');
+        const baseCss = (mStart >= 0 && mEnd > mStart)
+          ? rawCss.slice(0, mStart) + rawCss.slice(mEnd + '/* MOBILE_WEB_MEDIA_END */'.length)
+          : rawCss;
+
+        const mobileModeExtraCss = `
+          .pdf-block .brochure-header { padding: 20px 18px; display: block !important; }
+          .pdf-block .bh-brand { min-width: 0; width: 100%; display: flex; align-items: center; gap: 12px; flex: none !important; }
+          .pdf-block .bh-logo-svg { width: 56px; height: 56px; flex-shrink: 0; }
+          .pdf-block .bh-brand h1 { font-size: 1.32rem; line-height: 1.35; }
+          .pdf-block .bh-brand .sub { font-size: 0.94rem; margin-top: 4px; }
+          .pdf-block .bh-meta { display: block; width: 100%; margin-top: 14px; text-align: right; font-size: 0.92rem; padding: 11px 14px; white-space: normal; }
+          .pdf-block .intro-strip { padding: 14px 16px; font-size: 0.98rem; line-height: 1.7; }
+          .pdf-block .m-cover-summary { margin-top: 14px; background: #fff; border: 1.5px solid #CBD5E1; border-radius: 16px; padding: 16px; }
+          .pdf-block .m-cover-summary h3 { font-size: 1.08rem; font-weight: 900; color: #0F172A; margin-bottom: 10px; }
+          .pdf-block .m-cover-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 12px; margin-bottom: 8px; }
+          .pdf-block .m-cover-item strong { font-size: 0.96rem; color: #0F172A; }
+          .pdf-block .m-cover-item span { font-size: 0.82rem; font-weight: 800; color: #92400E; background: #FEF3C7; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+          .pdf-block .m-cover-call { margin-top: 12px; background: #0F172A; color: #fff; border-radius: 14px; padding: 13px 16px; display: flex; align-items: center; justify-content: space-between; }
+          .pdf-block .m-cover-call strong { color: #FBBF24; font-size: 1.15rem; direction: ltr; }
+          .pdf-block .m-prod-hero { border: 1.5px solid #CBD5E1; border-radius: 16px; overflow: hidden; background: #fff; }
+          .pdf-block .m-prod-hero img { width: 100%; height: 225px; object-fit: cover; display: block; border-bottom: 1px solid #E2E8F0; }
+          .pdf-block .m-prod-hero-body { padding: 15px 16px; }
+          .pdf-block .cat-badge { font-size: 0.84rem; padding: 3px 12px; }
+          .pdf-block .cat-prod-title { font-size: 1.36rem; margin-top: 2px; }
+          .pdf-block .cat-prod-sub { font-size: 0.94rem; margin-bottom: 8px; }
+          .pdf-block .m-prod-desc { font-size: 0.92rem; color: #334155; margin-bottom: 10px; line-height: 1.65; }
+          .pdf-block .cat-prod-features { grid-template-columns: 1fr; gap: 6px; font-size: 0.9rem; }
+          .pdf-block .m-dim-head { padding: 11px 14px; }
+          .pdf-block .m-dim-title { font-size: 1.2rem; }
+          .pdf-block .m-dim-prod-tag { font-size: 0.82rem; }
+          .pdf-block .m-dim-area { font-size: 0.84rem; padding: 4px 10px; }
+          .pdf-block .m-dim-grid { padding: 11px; gap: 10px; }
+          .pdf-block .m-var-tile { padding: 11px 12px; gap: 7px; }
+          .pdf-block .m-var-opt { font-size: 1.02rem; }
+          .pdf-block .m-var-stock { font-size: 0.78rem; padding: 3px 9px; }
+          .pdf-block .m-var-price { font-size: 1.34rem; }
+          .pdf-block .m-var-quote { font-size: 0.88rem; padding: 6px 8px; }
+          .pdf-block .cat-footer { padding: 18px 16px; border-radius: 16px; }
+          .pdf-block .cat-branches-grid { grid-template-columns: 1fr; gap: 10px; }
+          .pdf-block .cat-branch { font-size: 0.95rem; padding: 13px 14px; }
+          .pdf-block .cat-branch strong { font-size: 1.04rem; }
+          .pdf-block .cat-foot-bottom { font-size: 0.82rem; flex-direction: column; align-items: flex-start; gap: 4px; }
+        `;
+
+        const a4ModeExtraCss = `
+          .pdf-block .brochure-header { padding: 20px 24px; }
+          .pdf-block .intro-strip { padding: 10px 14px; font-size: 0.86rem; }
+          .pdf-block .cat-prod-head { padding: 13px 15px; gap: 14px; grid-template-columns: 165px 1fr; }
+          .pdf-block .cat-table th { padding: 6.5px 10px; }
+          .pdf-block .cat-table td { padding: 5.5px 10px; font-size: 0.81rem; }
+          .pdf-block .cat-footer { padding: 15px 20px; }
+        `;
 
         idoc.open();
         idoc.write(`<!DOCTYPE html>
@@ -547,12 +760,7 @@
       padding: 0;
       margin: 0;
     }
-    .pdf-block .brochure-header { padding: 20px 24px; }
-    .pdf-block .intro-strip { padding: 10px 14px; font-size: 0.86rem; }
-    .pdf-block .cat-prod-head { padding: 13px 15px; gap: 14px; grid-template-columns: 165px 1fr; }
-    .pdf-block .cat-table th { padding: 6.5px 10px; }
-    .pdf-block .cat-table td { padding: 5.5px 10px; font-size: 0.81rem; }
-    .pdf-block .cat-footer { padding: 15px 20px; }
+    ${isMobilePdf ? mobileModeExtraCss : a4ModeExtraCss}
   </style>
 </head>
 <body><div id="mount"></div></body>
@@ -564,66 +772,109 @@
           await idoc.fonts.ready;
         }
 
-        // Build clean, non-splittable logical A4 blocks
         const blocksHtml = [];
-
-        // Block 1: Official Cover Header + Intro
         const headerHtml = $('catalogSheet').querySelector('.brochure-header').outerHTML;
         const introHtml = $('catalogSheet').querySelector('.intro-strip').outerHTML;
-        blocksHtml.push(`
-          <div style="border-radius:16px; overflow:hidden; margin-bottom:14px;">${headerHtml}</div>
-          ${introHtml}
-        `);
+        const footerHtml = $('catalogSheet').querySelector('.cat-footer').outerHTML;
 
-        // Product Blocks (chunk long tables cleanly into balanced cards with repeated header so NO row is ever sliced in half!)
-        const FIRST_CHUNK = 14;
-        const NEXT_CHUNK = 16;
-        for (const p of activeProducts) {
-          const variants = p.variants || [];
-          const firstBatch = variants.slice(0, FIRST_CHUNK);
-          blocksHtml.push(`
-            <div class="cat-product">
-              ${buildProductHeadHtml(p, productDataUrls[p.id])}
-              ${firstBatch.length ? buildTableHtml(p, firstBatch, store) : ''}
+        if (isMobilePdf) {
+          const coverIndexHtml = `
+            <div class="m-cover-summary">
+              <h3>📋 محتويات الكتالوج الرسمي</h3>
+              ${activeProducts.map((p) => `
+                <div class="m-cover-item">
+                  <strong>🧱 ${escapeHtml(p.name)}</strong>
+                  <span>${p.variants?.length || 0} خيار ومقاس</span>
+                </div>
+              `).join('')}
+              <div class="m-cover-call">
+                <span style="font-size:0.9rem; font-weight:800;">📞 للطلب السريع وواتساب</span>
+                <strong>${escapeHtml(store.phoneDisplay || '0933969957')}</strong>
+              </div>
             </div>
+          `;
+          blocksHtml.push(`
+            <div style="border-radius:16px; overflow:hidden; margin-bottom:14px;">${headerHtml}</div>
+            ${introHtml}
+            ${coverIndexHtml}
           `);
+        } else {
+          blocksHtml.push(`
+            <div style="border-radius:16px; overflow:hidden; margin-bottom:14px;">${headerHtml}</div>
+            ${introHtml}
+          `);
+        }
 
-          let offset = FIRST_CHUNK;
-          while (offset < variants.length) {
-            const batch = variants.slice(offset, offset + NEXT_CHUNK);
+        if (isMobilePdf) {
+          // Mobile PDF Mode: Large full-width product cover + big 2×2 dimension cards (zero zooming needed on phones!)
+          for (const p of activeProducts) {
             blocksHtml.push(`
-              <div class="cat-product">
-                <div class="cont-caption">تابع مقاسات وأسعار: ${escapeHtml(p.name)}</div>
-                ${buildTableHtml(p, batch, store)}
+              <div class="m-prod-hero">
+                <img src="${escapeHtml(productDataUrls[p.id])}" alt="${escapeHtml(p.name)}" />
+                <div class="m-prod-hero-body">
+                  ${p.category ? `<span class="cat-badge">${escapeHtml(p.category)}</span>` : ''}
+                  <h2 class="cat-prod-title">${escapeHtml(p.name)}</h2>
+                  ${p.subtitle ? `<div class="cat-prod-sub">${escapeHtml(p.subtitle)}</div>` : ''}
+                  <p class="m-prod-desc">${escapeHtml(p.description || '')}</p>
+                  ${(p.features && p.features.length) ? `
+                    <ul class="cat-prod-features">
+                      ${p.features.map((f) => `<li>${escapeHtml(f)}</li>`).join('')}
+                    </ul>
+                  ` : ''}
+                </div>
               </div>
             `);
-            offset += NEXT_CHUNK;
+
+            const groups = groupVariantsByDimension(p.variants);
+            for (const [dim, vars] of groups) {
+              blocksHtml.push(buildSingleDimensionCardHtml(p.name, dim, vars, store, true));
+            }
+          }
+        } else {
+          // A4 Print PDF Mode: Clean 2-page corporate brochure tables
+          const FIRST_CHUNK = 14;
+          const NEXT_CHUNK = 16;
+          for (const p of activeProducts) {
+            const variants = p.variants || [];
+            const firstBatch = variants.slice(0, FIRST_CHUNK);
+            blocksHtml.push(`
+              <div class="cat-product">
+                ${buildProductHeadHtml(p, productDataUrls[p.id])}
+                ${firstBatch.length ? buildTableHtml(p, firstBatch, store) : ''}
+              </div>
+            `);
+
+            let offset = FIRST_CHUNK;
+            while (offset < variants.length) {
+              const batch = variants.slice(offset, offset + NEXT_CHUNK);
+              blocksHtml.push(`
+                <div class="cat-product">
+                  <div class="cont-caption">تابع مقاسات وأسعار: ${escapeHtml(p.name)}</div>
+                  ${buildTableHtml(p, batch, store)}
+                </div>
+              `);
+              offset += NEXT_CHUNK;
+            }
           }
         }
 
-        // Final Block: Branches & Contact Footer
-        const footerHtml = $('catalogSheet').querySelector('.cat-footer').outerHTML;
         blocksHtml.push(footerHtml);
 
-        // Assemble real A4 PDF page-by-page
         const { jsPDF } = window.jspdf;
-        const pdf = new jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait', compress: true });
-        const pageW = 210;
-        const pageH = 297;
-        const marginX = 8;
-        const marginTop = 8;
-        const marginBottom = 12;
-        const contentW = pageW - marginX * 2; // 194mm
-        const maxY = pageH - marginBottom;    // 285mm
-        let cursorY = marginTop;
+        const pdf = new jsPDF({
+          unit: 'mm',
+          format: isMobilePdf ? [pageW, pageH] : 'a4',
+          orientation: 'portrait',
+          compress: true
+        });
 
+        let cursorY = marginTop;
         const mount = idoc.getElementById('mount');
 
         for (let i = 0; i < blocksHtml.length; i++) {
           mount.innerHTML = `<div id="captureNode" class="pdf-block">${blocksHtml[i]}</div>`;
           const node = idoc.getElementById('captureNode');
 
-          // Ensure any images in this block are decoded
           const imgs = Array.from(node.querySelectorAll('img'));
           await Promise.all(imgs.map((im) => im.complete ? Promise.resolve() : new Promise((res) => { im.onload = res; im.onerror = res; })));
 
@@ -641,13 +892,11 @@
 
           const blockH = (nodeH / RENDER_W) * contentW;
 
-          // If block doesn't fit on current page, start fresh A4 page cleanly!
           if (cursorY > marginTop + 1 && cursorY + blockH > maxY) {
-            pdf.addPage();
+            pdf.addPage(isMobilePdf ? [pageW, pageH] : 'a4', 'portrait');
             cursorY = marginTop;
           }
 
-          // Safety clamp if a single block ever exceeds one full page height
           let drawW = contentW;
           let drawH = blockH;
           let drawX = marginX;
@@ -660,31 +909,34 @@
           }
 
           pdf.addImage(dataUrl, 'JPEG', drawX, cursorY, drawW, drawH, undefined, 'FAST');
-          cursorY += drawH + 4;
+          cursorY += drawH + (isMobilePdf ? 3.5 : 4);
         }
 
-        // Clean page numbers at bottom center of each page
         const totalPages = pdf.getNumberOfPages();
         pdf.setFontSize(8.5);
         pdf.setTextColor(100, 116, 139);
         for (let pNum = 1; pNum <= totalPages; pNum++) {
           pdf.setPage(pNum);
-          pdf.text(`${pNum} / ${totalPages}`, pageW / 2, pageH - 5, { align: 'center' });
+          pdf.text(`${pNum} / ${totalPages}`, pageW / 2, pageH - 4, { align: 'center' });
         }
 
         const ver = (catalog.version || 'latest').replace(/[^\w.-]/g, '_');
-        pdf.save(`styropor-catalog-${ver}.pdf`);
-        showToast(`✅ تم تنزيل ملف الكتالوج (${totalPages} صفحات A4) بنجاح!`);
+        const fname = isMobilePdf ? `styropor-catalog-mobile-${ver}.pdf` : `styropor-catalog-A4-${ver}.pdf`;
+        pdf.save(fname);
+        showToast(isMobilePdf
+          ? `✅ تم تنزيل كتالوج الجوال (${totalPages} صفحات بخط كبير وواضح)!`
+          : `✅ تم تنزيل كتالوج الطباعة A4 (${totalPages} صفحات)!`);
       } catch (err) {
         console.error('PDF export error:', err);
-        showToast('تعذر التنزيل المباشر — سيتم فتح خيار الحفظ كـ PDF');
+        showToast('تعذر التنزيل المباشر — سيتم فتح خيار الطباعة');
         window.print();
       } finally {
         if (sandboxIframe && sandboxIframe.parentNode) {
           sandboxIframe.parentNode.removeChild(sandboxIframe);
         }
-        btn.disabled = false;
-        btn.textContent = origText;
+        mobileBtn.disabled = false;
+        a4Btn.disabled = false;
+        activeBtn.textContent = origText;
       }
     }
 
@@ -747,6 +999,7 @@
           <section class="cat-product">
             ${buildProductHeadHtml(p, img)}
             ${buildTableHtml(p, p.variants || [], store)}
+            ${buildMobileDimCardsHtml(p, store)}
           </section>
         `;
       }).join('');
@@ -759,17 +1012,18 @@
         </div>
       `).join('');
 
-      $('btnDownloadPdf').addEventListener('click', generateAndDownloadPdf);
-      $('btnPrintFallback').addEventListener('click', () => window.print());
+      $('btnDownloadMobilePdf').addEventListener('click', () => exportPdf('mobile'));
+      $('btnDownloadA4Pdf').addEventListener('click', () => exportPdf('a4'));
       $('btnDownloadCsv').addEventListener('click', () => downloadCatalogCsv(catalog));
 
-      // Auto-trigger real PDF download if opened from storefront "تنزيل الكتالوج PDF" button
       const params = new URLSearchParams(window.location.search);
-      if (params.get('download') === 'pdf') {
+      const dlMode = params.get('download');
+      if (dlMode === 'mobile' || dlMode === 'a4' || dlMode === 'pdf') {
+        const resolvedMode = dlMode === 'a4' ? 'a4' : 'mobile';
         let tries = 0;
         const tryAutoDownload = () => {
           if (window.htmlToImage && window.jspdf?.jsPDF) {
-            generateAndDownloadPdf();
+            exportPdf(resolvedMode);
           } else if (tries < 25) {
             tries++;
             setTimeout(tryAutoDownload, 250);
