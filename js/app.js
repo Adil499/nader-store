@@ -161,7 +161,11 @@ function renderStoreMeta() {
   }
   const pdfBtn = $('btnOpenPdfCatalog');
   if (pdfBtn && state.source === 'preview') {
-    pdfBtn.href = 'catalog.html?preview=local';
+    pdfBtn.href = 'catalog.html?preview=local&download=pdf';
+  }
+  const viewCatBtn = $('btnViewCatalogPage');
+  if (viewCatBtn && state.source === 'preview') {
+    viewCatBtn.href = 'catalog.html?preview=local';
   }
 
   if (state.source === 'preview') {

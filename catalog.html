@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -58,16 +59,17 @@
       font-weight: 800;
       cursor: pointer;
       text-decoration: none;
-      transition: filter 0.16s;
+      transition: filter 0.16s, opacity 0.16s;
     }
     .tbtn:hover { filter: brightness(1.07); }
+    .tbtn:disabled { opacity: 0.7; cursor: wait; }
     .tbtn-amber { background: linear-gradient(135deg, #F59E0B, #D97706); color: #090E1A; }
     .tbtn-green { background: #16A34A; color: #fff; }
     .tbtn-ghost { background: rgba(255,255,255,0.12); color: #fff; }
 
     /* A4 Brochure Sheet */
     .sheet {
-      width: min(860px, calc(100% - 24px));
+      width: min(820px, calc(100% - 24px));
       margin: 22px auto 40px;
       background: #fff;
       border-radius: 20px;
@@ -75,57 +77,76 @@
       overflow: hidden;
     }
 
+    /* Force crisp desktop A4 proportions while generating PDF on phones */
+    .sheet.pdf-exporting {
+      width: 794px !important;
+      max-width: none !important;
+      margin: 0 !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+    }
+    .sheet.pdf-exporting .cat-prod-head {
+      grid-template-columns: 185px 1fr !important;
+    }
+    .sheet.pdf-exporting .cat-prod-features {
+      grid-template-columns: 1fr 1fr !important;
+    }
+    .sheet.pdf-exporting .bh-meta {
+      width: auto !important;
+      text-align: left !important;
+    }
+
     /* Brochure Cover Header */
     .brochure-header {
-      background:
-        radial-gradient(circle at 12% 20%, rgba(245, 158, 11, 0.2), transparent 45%),
-        linear-gradient(145deg, #090E1A, #0F172A 65%, #1E293B);
+      background: linear-gradient(145deg, #090E1A, #0F172A 65%, #1E293B);
       color: #fff;
-      padding: 30px 32px;
+      padding: 28px 30px;
       border-bottom: 4px solid #F59E0B;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
+      gap: 18px;
       flex-wrap: wrap;
     }
     .bh-brand {
       display: flex;
       align-items: center;
       gap: 14px;
+      flex: 1;
+      min-width: 260px;
     }
-    .bh-brand img {
-      width: 62px;
-      height: 62px;
+    .bh-logo-svg {
+      width: 60px;
+      height: 60px;
       flex-shrink: 0;
     }
     .bh-brand h1 {
-      font-size: 1.42rem;
+      font-size: 1.38rem;
       font-weight: 900;
       line-height: 1.3;
     }
     .bh-brand .sub {
       color: #FBBF24;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 800;
       margin-top: 4px;
     }
     .bh-meta {
       text-align: left;
-      background: rgba(255,255,255,0.07);
-      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.16);
       border-radius: 14px;
-      padding: 12px 16px;
-      font-size: 0.84rem;
+      padding: 11px 15px;
+      font-size: 0.82rem;
     }
     .bh-meta div { margin-bottom: 3px; }
     .bh-meta strong { color: #FBBF24; }
 
     .brochure-body {
-      padding: 26px 30px 30px;
+      padding: 24px 28px 28px;
       display: flex;
       flex-direction: column;
-      gap: 26px;
+      gap: 22px;
     }
 
     .intro-strip {
@@ -133,8 +154,8 @@
       border: 1px solid #E2E8F0;
       border-right: 4px solid #F59E0B;
       border-radius: 12px;
-      padding: 14px 16px;
-      font-size: 0.92rem;
+      padding: 13px 16px;
+      font-size: 0.9rem;
       color: #334155;
       font-weight: 600;
     }
@@ -144,16 +165,17 @@
       border: 1.5px solid #E2E8F0;
       border-radius: 16px;
       overflow: hidden;
-      break-inside: avoid;
     }
     .cat-prod-head {
       display: grid;
       grid-template-columns: 185px 1fr;
       gap: 18px;
-      padding: 18px;
+      padding: 16px;
       background: #F8FAFC;
       border-bottom: 1px solid #E2E8F0;
       align-items: center;
+      page-break-inside: avoid;
+      break-inside: avoid;
     }
     .cat-prod-img {
       width: 100%;
@@ -174,21 +196,21 @@
       margin-bottom: 4px;
     }
     .cat-prod-title {
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       font-weight: 900;
       color: #0F172A;
     }
     .cat-prod-sub {
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       color: #475569;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
     .cat-prod-features {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 4px 12px;
       list-style: none;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: #334155;
       font-weight: 600;
       margin-top: 6px;
@@ -207,17 +229,21 @@
     .cat-table th {
       background: #0F172A;
       color: #fff;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 800;
       text-align: right;
-      padding: 9px 12px;
+      padding: 8px 11px;
     }
     .cat-table td {
-      padding: 8px 12px;
+      padding: 7px 11px;
       border-bottom: 1px solid #F1F5F9;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       font-weight: 600;
       color: #1E293B;
+    }
+    .cat-table tr {
+      page-break-inside: avoid;
+      break-inside: avoid;
     }
     .cat-table tr:nth-child(even) td {
       background: #FAFAFA;
@@ -228,21 +254,22 @@
       font-weight: 800;
       color: #0F172A;
     }
-    .stock-yes { color: #15803D; font-weight: 800; font-size: 0.8rem; }
-    .stock-no { color: #DC2626; font-weight: 800; font-size: 0.8rem; }
+    .stock-yes { color: #15803D; font-weight: 800; font-size: 0.78rem; }
+    .stock-no { color: #DC2626; font-weight: 800; font-size: 0.78rem; }
     .price-strong { font-weight: 900; color: #0F172A; }
-    .price-quote { color: #B45309; font-weight: 700; font-size: 0.8rem; }
+    .price-quote { color: #B45309; font-weight: 700; font-size: 0.78rem; }
 
     /* Branches Footer inside Brochure */
     .cat-footer {
       background: #0F172A;
       color: #E2E8F0;
-      padding: 22px 30px;
+      padding: 20px 28px;
+      page-break-inside: avoid;
       break-inside: avoid;
     }
     .cat-branches-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 14px;
       margin-bottom: 14px;
     }
@@ -250,13 +277,13 @@
       background: rgba(255,255,255,0.06);
       border: 1px solid rgba(255,255,255,0.12);
       border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 0.84rem;
+      padding: 11px 14px;
+      font-size: 0.82rem;
     }
     .cat-branch strong {
       display: block;
       color: #FBBF24;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       margin-bottom: 4px;
     }
     .cat-foot-bottom {
@@ -265,11 +292,29 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 8px;
-      padding-top: 12px;
+      padding-top: 10px;
       border-top: 1px solid rgba(255,255,255,0.12);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: #94A3B8;
     }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(120px);
+      background: #0F172A;
+      color: #fff;
+      padding: 11px 18px;
+      border-radius: 13px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      z-index: 500;
+      border: 1.5px solid #F59E0B;
+      box-shadow: 0 14px 34px rgba(0,0,0,0.3);
+      transition: transform 0.28s ease;
+    }
+    .toast.visible { transform: translateX(-50%) translateY(0); }
 
     @media (max-width: 680px) {
       .sheet { width: 100%; margin: 0; border-radius: 0; }
@@ -277,28 +322,18 @@
       .brochure-body { padding: 16px; gap: 18px; }
       .cat-prod-head { grid-template-columns: 1fr; padding: 14px; gap: 12px; }
       .cat-prod-features { grid-template-columns: 1fr; }
+      .cat-branches-grid { grid-template-columns: 1fr; }
       .bh-meta { width: 100%; text-align: right; }
       .cat-footer { padding: 18px 16px; }
       .toolbar-actions { width: 100%; }
       .toolbar-actions .tbtn { flex: 1; font-size: 0.8rem; padding: 9px 8px; }
     }
 
-    @page {
-      size: A4;
-      margin: 10mm;
-    }
+    @page { size: A4; margin: 10mm; }
     @media print {
       body { background: #fff; }
-      .catalog-toolbar { display: none !important; }
-      .sheet {
-        width: 100%;
-        margin: 0;
-        box-shadow: none;
-        border-radius: 0;
-      }
-      .cat-product { break-inside: auto; }
-      .cat-prod-head { break-inside: avoid; }
-      .cat-table tr { break-inside: avoid; }
+      .catalog-toolbar, .toast { display: none !important; }
+      .sheet { width: 100%; margin: 0; box-shadow: none; border-radius: 0; }
     }
   </style>
 </head>
@@ -310,16 +345,28 @@
       <span style="font-size:0.86rem; font-weight:800; color:#FBBF24;">الكتالوج الرسمي المحدّث تلقائياً</span>
     </div>
     <div class="toolbar-actions">
-      <button id="btnPrintPdf" type="button" class="tbtn tbtn-amber">📄 حفظ كملف PDF / طباعة</button>
-      <button id="btnDownloadCsv" type="button" class="tbtn tbtn-ghost">📊 تحميل Excel (CSV)</button>
-      <a id="btnShareWa" href="#" target="_blank" rel="noopener" class="tbtn tbtn-green">💬 مشاركة واتساب</a>
+      <button id="btnDownloadPdf" type="button" class="tbtn tbtn-amber">⬇ تنزيل ملف PDF مباشرة</button>
+      <button id="btnPrintFallback" type="button" class="tbtn tbtn-ghost">🖨️ طباعة</button>
+      <button id="btnDownloadCsv" type="button" class="tbtn tbtn-ghost">📊 Excel</button>
+      <a id="btnShareWa" href="#" target="_blank" rel="noopener" class="tbtn tbtn-green">💬 واتساب</a>
     </div>
   </div>
 
-  <article class="sheet">
+  <article id="catalogSheet" class="sheet">
     <header class="brochure-header">
       <div class="bh-brand">
-        <img src="assets/favicon.svg" alt="شعار المتجر" />
+        <!-- Inline SVG Logo so html2canvas renders it 100% razor-sharp inside PDF -->
+        <svg class="bh-logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+          <rect width="64" height="64" rx="16" fill="#0F172A"/>
+          <rect x="2" y="2" width="60" height="60" rx="14" stroke="#F59E0B" stroke-opacity="0.45" stroke-width="1.8"/>
+          <polygon points="32,12 52,22 32,32 12,22" fill="#F8FAFC"/>
+          <polygon points="12,22 32,32 32,50 12,40" fill="#CBD5E1"/>
+          <polygon points="52,22 32,32 32,50 52,40" fill="#F59E0B"/>
+          <ellipse cx="32" cy="18" rx="2.4" ry="1.3" fill="#94A3B8"/>
+          <ellipse cx="24" cy="22" rx="2.4" ry="1.3" fill="#94A3B8"/>
+          <ellipse cx="40" cy="22" rx="2.4" ry="1.3" fill="#94A3B8"/>
+          <ellipse cx="32" cy="26" rx="2.4" ry="1.3" fill="#94A3B8"/>
+        </svg>
         <div>
           <h1 id="catStoreName">الوكيل الحصري لبيع الاستربور للفلين المثقّب</h1>
           <div id="catStoreTagline" class="sub">مركز وكيل حمص وحماة ومركز دمشق وريفها</div>
@@ -336,17 +383,19 @@
       <div id="catIntro" class="intro-strip">
         عزل حراري وصوتي أفضل، وزن أخف على الهيكل الإنشائي، وسهولة وسرعة أكبر بالتنفيذ والتطيين.
       </div>
-      <div id="catProductsList" style="display:flex; flex-direction:column; gap:22px;"></div>
+      <div id="catProductsList" style="display:flex; flex-direction:column; gap:20px;"></div>
     </div>
 
     <footer class="cat-footer">
       <div id="catBranches" class="cat-branches-grid"></div>
       <div class="cat-foot-bottom">
-        <span id="catFooterRights">© النادر للعزل والبناء — جميع الحقوق محفوظة</span>
+        <span id="catFooterRights">© الوكيل الحصري لبيع الاستربور للفلين المثقّب</span>
         <span id="catStoreUrl" dir="ltr"></span>
       </div>
     </footer>
   </article>
+
+  <div id="toast" class="toast" role="status"></div>
 
   <script type="module">
     import {
@@ -359,6 +408,83 @@
     } from './js/store-core.js';
 
     const $ = (id) => document.getElementById(id);
+    let loadedCatalog = null;
+
+    function showToast(msg) {
+      const el = $('toast');
+      el.textContent = msg;
+      el.classList.add('visible');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove('visible'), 3000);
+    }
+
+    async function waitForImagesAndFonts(root) {
+      if (document.fonts && document.fonts.ready) {
+        await document.fonts.ready;
+      }
+      const imgs = Array.from(root.querySelectorAll('img'));
+      await Promise.all(imgs.map((img) => {
+        if (img.complete && img.naturalWidth > 0) return Promise.resolve();
+        return new Promise((res) => {
+          img.onload = res;
+          img.onerror = res;
+        });
+      }));
+    }
+
+    async function generateAndDownloadPdf() {
+      const btn = $('btnDownloadPdf');
+      const sheet = $('catalogSheet');
+      const origText = btn.textContent;
+
+      if (typeof window.html2pdf !== 'function') {
+        showToast('تعذر تحميل محرك PDF — سيتم فتح نافذة الحفظ كـ PDF');
+        window.print();
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = '⏳ جاري تجهيز ملف PDF...';
+      showToast('جاري توليد ملف PDF عالي الدقة...');
+
+      try {
+        await waitForImagesAndFonts(sheet);
+        sheet.classList.add('pdf-exporting');
+        window.scrollTo(0, 0);
+
+        const ver = (loadedCatalog?.version || 'latest').replace(/[^\w.-]/g, '_');
+        const filename = `styropor-catalog-${ver}.pdf`;
+
+        const opt = {
+          margin: [6, 6, 6, 6],
+          filename,
+          image: { type: 'jpeg', quality: 0.94 },
+          html2canvas: {
+            scale: 2,
+            useCORS: true,
+            allowTaint: false,
+            backgroundColor: '#FFFFFF',
+            windowWidth: 900,
+            scrollX: 0,
+            scrollY: 0,
+            logging: false
+          },
+          jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+          pagebreak: { mode: ['css', 'legacy'], avoid: ['.cat-prod-head', '.cat-table tr', '.cat-footer'] }
+        };
+
+        await window.html2pdf().set(opt).from(sheet).save();
+        showToast('✅ تم تنزيل ملف الكتالوج (PDF) على جهازك بنجاح!');
+      } catch (err) {
+        console.error('PDF export error:', err);
+        showToast('تعذر التنزيل المباشر — سيتم فتح خيار الحفظ كـ PDF');
+        window.print();
+      } finally {
+        sheet.classList.remove('pdf-exporting');
+        btn.disabled = false;
+        btn.textContent = origText;
+      }
+    }
 
     function downloadCatalogCsv(catalog) {
       const store = catalog.store;
@@ -384,13 +510,14 @@
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = `catalog-${catalog.version || 'latest'}.csv`;
+      a.download = `styropor-catalog-${catalog.version || 'latest'}.csv`;
       a.click();
       URL.revokeObjectURL(a.href);
     }
 
     async function init() {
       const { catalog } = await loadCatalog({ allowLocalPreview: true });
+      loadedCatalog = catalog;
       const { store, branches, products } = catalog;
       const activeProducts = (products || []).filter((p) => p.active !== false);
 
@@ -411,7 +538,8 @@
         : 'https://adil499.github.io/nader-store/';
       $('catStoreUrl').textContent = storeUrl;
 
-      const shareMsg = `تصفّح الكتالوج الرسمي المحدّث — ${catalogHeaderTitle} (${catalogHeaderSubtitle}):\n${window.location.href}`;
+      const shareUrl = `${storeUrl}catalog.html`;
+      const shareMsg = `تصفّح الكتالوج الرسمي المحدّث — ${catalogHeaderTitle} (${catalogHeaderSubtitle}):\n${shareUrl}`;
       $('btnShareWa').href = `https://wa.me/?text=${encodeURIComponent(shareMsg)}`;
 
       $('catProductsList').innerHTML = activeProducts.map((p) => {
@@ -419,12 +547,12 @@
         return `
           <section class="cat-product">
             <div class="cat-prod-head">
-              <img src="${escapeHtml(img)}" alt="${escapeHtml(p.name)}" class="cat-prod-img" />
+              <img src="${escapeHtml(img)}" alt="${escapeHtml(p.name)}" class="cat-prod-img" crossorigin="anonymous" />
               <div>
                 ${p.category ? `<span class="cat-badge">${escapeHtml(p.category)}</span>` : ''}
                 <h2 class="cat-prod-title">${escapeHtml(p.name)}</h2>
                 ${p.subtitle ? `<div class="cat-prod-sub">${escapeHtml(p.subtitle)}</div>` : ''}
-                <p style="font-size:0.84rem; color:#334155;">${escapeHtml(p.description || '')}</p>
+                <p style="font-size:0.82rem; color:#334155;">${escapeHtml(p.description || '')}</p>
                 ${(p.features && p.features.length) ? `
                   <ul class="cat-prod-features">
                     ${p.features.map((f) => `<li>${escapeHtml(f)}</li>`).join('')}
@@ -471,11 +599,25 @@
         </div>
       `).join('');
 
-      $('btnPrintPdf').addEventListener('click', () => window.print());
+      $('btnDownloadPdf').addEventListener('click', generateAndDownloadPdf);
+      $('btnPrintFallback').addEventListener('click', () => window.print());
       $('btnDownloadCsv').addEventListener('click', () => downloadCatalogCsv(catalog));
 
-      if (new URLSearchParams(window.location.search).get('autoprint') === '1') {
-        setTimeout(() => window.print(), 450);
+      // Auto-trigger real PDF download if opened from storefront "تنزيل الكتالوج PDF" button
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('download') === 'pdf') {
+        let tries = 0;
+        const tryAutoDownload = () => {
+          if (typeof window.html2pdf === 'function') {
+            generateAndDownloadPdf();
+          } else if (tries < 20) {
+            tries++;
+            setTimeout(tryAutoDownload, 250);
+          } else {
+            showToast('يرجى الضغط على زر تنزيل PDF بالأعلى');
+          }
+        };
+        setTimeout(tryAutoDownload, 450);
       }
     }
 
