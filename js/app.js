@@ -19,7 +19,13 @@ const state = {
   pendingRemoteCatalog: null,
   selectedByProduct: {}, // { [productId]: { dimension, option, qty, activeImgIdx } }
   activeTableProductId: null,
-  cart: []
+  cart: [],
+  lightbox: {
+    images: [],
+    index: 0,
+    title: '',
+    touchStartX: 0
+  }
 };
 
 // ===== DOM Shortcuts =====
@@ -51,6 +57,63 @@ function saveCart() {
 function updateCartBadge() {
   const totalItems = state.cart.reduce((sum, i) => sum + Number(i.qty || 0), 0);
   $('cartBadge').textContent = totalItems;
+  const mobileBadge = $('mobileCartBadge');
+  if (mobileBadge) {
+    mobileBadge.textContent = totalItems;
+    mobileBadge.style.display = totalItems > 0 ? 'inline-flex' : 'none';
+  }
+}
+
+// ===== Fullscreen Image Lightbox =====
+function renderLightbox() {
+  const { images, index, title } = state.lightbox;
+  if (!images.length) return;
+  const safeIdx = ((index % images.length) + images.length) % images.length;
+  state.lightbox.index = safeIdx;
+
+  const imgEl = $('lightboxImg');
+  imgEl.src = resolveImageUrl(images[safeIdx]);
+  imgEl.alt = title || 'صورة المنتج';
+  $('lightboxCaption').textContent = title || '';
+  $('lightboxCounter').textContent = `${safeIdx + 1} / ${images.length}`;
+
+  const showNav = images.length > 1;
+  $('btnLightboxPrev').style.display = showNav ? 'flex' : 'none';
+  $('btnLightboxNext').style.display = showNav ? 'flex' : 'none';
+
+  const thumbsEl = $('lightboxThumbs');
+  if (showNav) {
+    thumbsEl.style.display = 'flex';
+    thumbsEl.innerHTML = images.map((src, i) => `
+      <button type="button" class="lightbox-thumb ${i === safeIdx ? 'active' : ''}" data-lb-idx="${i}">
+        <img src="${escapeHtml(resolveImageUrl(src))}" alt="${escapeHtml(title)} ${i + 1}" />
+      </button>
+    `).join('');
+  } else {
+    thumbsEl.style.display = 'none';
+    thumbsEl.innerHTML = '';
+  }
+}
+
+function openLightbox(images, startIndex = 0, title = '') {
+  if (!images || !images.length) return;
+  state.lightbox.images = images;
+  state.lightbox.index = startIndex;
+  state.lightbox.title = title;
+  renderLightbox();
+  $('imageLightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeLightbox() {
+  $('imageLightbox').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function stepLightbox(delta) {
+  if (state.lightbox.images.length <= 1) return;
+  state.lightbox.index += delta;
+  renderLightbox();
 }
 
 // ===== Hydrate Store Identity & Meta =====
@@ -166,9 +229,10 @@ function renderProducts() {
     return `
       <article class="product-card" data-product-id="${escapeHtml(product.id)}">
         <div class="product-media">
-          <div class="product-main-photo-wrap">
+          <div class="product-main-photo-wrap clickable-photo" data-action="zoom" data-pid="${escapeHtml(product.id)}" role="button" tabindex="0" aria-label="اضغط لتكبير صورة ${escapeHtml(product.name)}">
             <img src="${escapeHtml(activeImg)}" alt="${escapeHtml(product.name)}" class="product-main-photo" />
             ${product.badge ? `<span class="product-badge">${escapeHtml(product.badge)}</span>` : ''}
+            <span class="photo-zoom-hint">🔍 اضغط للتكبير</span>
           </div>
           ${images.length > 1 ? `
             <div class="product-thumbs">
@@ -626,7 +690,10 @@ function bindEvents() {
     if (!product) return;
     const sel = ensureProductSelection(product);
 
-    if (action === 'thumb') {
+    if (action === 'zoom') {
+      const images = (product.images && product.images.length) ? product.images : ['assets/products/styropor-perforated-1.jpg'];
+      openLightbox(images, sel?.activeImgIdx || 0, product.name);
+    } else if (action === 'thumb') {
       sel.activeImgIdx = Number(btn.dataset.idx) || 0;
       renderProducts();
     } else if (action === 'dim') {
@@ -694,8 +761,54 @@ function bindEvents() {
 
   // Cart drawer bindings
   $('btnOpenCart').addEventListener('click', openCart);
+  const mobileCartBtn = $('mobileCartTrigger');
+  if (mobileCartBtn) mobileCartBtn.addEventListener('click', openCart);
   $('btnCloseCart').addEventListener('click', closeCart);
   $('drawerBackdrop').addEventListener('click', closeCart);
+
+  // Hero showcase images zoom
+  document.querySelectorAll('[data-hero-zoom]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const idx = Number(btn.dataset.heroZoom) || 0;
+      const activeProducts = (state.catalog.products || []).filter((p) => p.active !== false);
+      const prod = activeProducts[idx] || activeProducts[0];
+      if (prod && prod.images?.length) {
+        openLightbox(prod.images, 0, prod.name);
+      } else {
+        const imgEl = btn.querySelector('img');
+        if (imgEl?.src) openLightbox([imgEl.src], 0, imgEl.alt || state.catalog.store.name);
+      }
+    });
+  });
+
+  // Lightbox controls & touch swipe
+  $('btnCloseLightbox').addEventListener('click', closeLightbox);
+  $('btnLightboxPrev').addEventListener('click', () => stepLightbox(-1));
+  $('btnLightboxNext').addEventListener('click', () => stepLightbox(1));
+  $('lightboxStage').addEventListener('click', (e) => {
+    if (e.target === $('lightboxStage')) closeLightbox();
+  });
+  $('lightboxThumbs').addEventListener('click', (e) => {
+    const t = e.target.closest('[data-lb-idx]');
+    if (!t) return;
+    state.lightbox.index = Number(t.dataset.lbIdx) || 0;
+    renderLightbox();
+  });
+  $('lightboxStage').addEventListener('touchstart', (e) => {
+    state.lightbox.touchStartX = e.changedTouches[0]?.clientX || 0;
+  }, { passive: true });
+  $('lightboxStage').addEventListener('touchend', (e) => {
+    const dx = (e.changedTouches[0]?.clientX || 0) - state.lightbox.touchStartX;
+    if (Math.abs(dx) > 45) {
+      stepLightbox(dx > 0 ? -1 : 1);
+    }
+  }, { passive: true });
+  document.addEventListener('keydown', (e) => {
+    if (!$('imageLightbox').classList.contains('open')) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowRight') stepLightbox(-1);
+    if (e.key === 'ArrowLeft') stepLightbox(1);
+  });
 
   $('cartItemsContainer').addEventListener('click', (e) => {
     const rm = e.target.closest('[data-cart-remove]');

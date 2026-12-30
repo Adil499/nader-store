@@ -2,9 +2,15 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0F172A" />
   <title>النادر للعزل والبناء | استربور مثقّب وألواح عزل</title>
   <meta name="description" content="استربور فلين مثقّب جاهز للطينة بديل الهوردي وألواح عزل بين الجدران — وكيل حمص وحماة ودمشق وريفها." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="النادر للعزل والبناء | استربور مثقّب وألواح عزل" />
+  <meta property="og:description" content="استربور فلين مثقّب جاهز للطينة بديل الهوردي بجميع المقاسات والكثافات، وألواح عزل 200×100 سم — وكيل حمص وحماة ودمشق وريفها." />
+  <meta property="og:image" content="https://adil499.github.io/nader-store/assets/products/styropor-perforated-1.jpg" />
+  <meta property="og:url" content="https://adil499.github.io/nader-store/" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -112,14 +118,17 @@
 
         <div class="hero-visual">
           <div class="hero-showcase-card">
-            <img id="heroMainImg" src="assets/products/styropor-perforated-1.jpg" alt="استربور مثقّب جاهز للطينة" class="hero-main-img" />
-            <div class="hero-sub-card">
+            <button type="button" class="hero-img-btn" data-hero-zoom="0" aria-label="تكبير صورة الاستربور المثقب">
+              <img id="heroMainImg" src="assets/products/styropor-perforated-1.jpg" alt="استربور مثقّب جاهز للطينة" class="hero-main-img" />
+              <span class="photo-zoom-hint">🔍 اضغط للتكبير</span>
+            </button>
+            <button type="button" class="hero-sub-card" data-hero-zoom="1" aria-label="تكبير صورة ألواح العزل">
               <img id="heroSubImg" src="assets/products/insulation-panels-1.jpg" alt="ألواح عزل بين الجدران" />
-              <div>
+              <div style="text-align:right;">
                 <strong>ألواح عزل 200×100 سم</strong>
                 <span>سماكات 2 • 3 • 4 • 5 سم</span>
               </div>
-            </div>
+            </button>
           </div>
         </div>
       </div>
@@ -150,6 +159,8 @@
         </div>
 
         <div id="tableTabs" class="table-tabs"></div>
+
+        <div class="mobile-scroll-hint">← اسحب الجدول جانبياً لعرض جميع المقاسات والأسعار</div>
 
         <div class="specs-table-wrap">
           <table class="specs-table">
@@ -343,6 +354,46 @@
       </button>
     </form>
   </aside>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav class="mobile-bottom-nav" aria-label="التنقل السريع للموبايل">
+    <a href="#products" class="mobile-nav-item">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+      <span>المنتجات</span>
+    </a>
+    <a href="#calculator" class="mobile-nav-item">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="8.01" y2="11"/><line x1="12" y1="11" x2="12.01" y2="11"/><line x1="16" y1="11" x2="16.01" y2="11"/><line x1="8" y1="15" x2="8.01" y2="15"/><line x1="12" y1="15" x2="12.01" y2="15"/><line x1="16" y1="15" x2="16.01" y2="15"/></svg>
+      <span>الحاسبة</span>
+    </a>
+    <a href="#branches" class="mobile-nav-item">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      <span>الفروع</span>
+    </a>
+    <button id="mobileCartTrigger" type="button" class="mobile-nav-item mobile-nav-cart">
+      <span class="mobile-cart-icon-wrap">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span id="mobileCartBadge" class="mobile-cart-badge">0</span>
+      </span>
+      <span>الطلب</span>
+    </button>
+  </nav>
+
+  <!-- Fullscreen Image Lightbox Modal -->
+  <div id="imageLightbox" class="lightbox-modal" role="dialog" aria-modal="true" aria-label="عرض الصورة بالحجم الكامل">
+    <div class="lightbox-topbar">
+      <div id="lightboxCaption" class="lightbox-caption"></div>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span id="lightboxCounter" class="lightbox-counter">1 / 1</span>
+        <button id="btnCloseLightbox" type="button" class="lightbox-close" aria-label="إغلاق">✕</button>
+      </div>
+    </div>
+    <div id="lightboxStage" class="lightbox-stage">
+      <button id="btnLightboxPrev" type="button" class="lightbox-nav lightbox-prev" aria-label="الصورة السابقة">‹</button>
+      <img id="lightboxImg" src="" alt="" class="lightbox-img" />
+      <button id="btnLightboxNext" type="button" class="lightbox-nav lightbox-next" aria-label="الصورة التالية">›</button>
+    </div>
+    <div id="lightboxThumbs" class="lightbox-thumbs"></div>
+  </div>
 
   <div id="toast" class="toast" role="status"></div>
 
