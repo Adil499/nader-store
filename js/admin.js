@@ -31,6 +31,7 @@ const state = {
   dirty: false,
   orders: [],
   orderFilter: 'all',
+  priceProductFilter: 'all',
   editingProduct: null
 };
 
@@ -52,12 +53,24 @@ function saveDraft() {
 
 function updatePublishBadge() {
   const pill = $('publishStatusPill');
+  const mobileStatus = $('mobileTopStatus');
+  const mobileBar = $('mobilePublishBar');
   if (state.dirty) {
-    pill.className = 'status-pill dirty';
+    pill.className = 'status-pill dirty desktop-only-pill';
     pill.textContent = '● تعديلات محلية بانتظار النشر';
+    if (mobileStatus) {
+      mobileStatus.className = 'topbar-sub-mobile dirty';
+      mobileStatus.textContent = '● تعديلات بانتظار النشر';
+    }
+    if (mobileBar) mobileBar.classList.add('visible');
   } else {
-    pill.className = 'status-pill clean';
+    pill.className = 'status-pill clean desktop-only-pill';
     pill.textContent = '● متطابق مع المنشور';
+    if (mobileStatus) {
+      mobileStatus.className = 'topbar-sub-mobile clean';
+      mobileStatus.textContent = '● متطابق مع المنشور';
+    }
+    if (mobileBar) mobileBar.classList.remove('visible');
   }
 }
 
@@ -170,75 +183,111 @@ function renderProductsTab() {
   }).join('');
 }
 
-// ===== Render Price Matrix =====
+// ===== Render Price Matrix (Zero-Scroll Grouped Cards for Desktop & Mobile) =====
 function renderPriceMatrix() {
   const container = $('priceMatrixContainer');
+  const filtersEl = $('priceProductFilters');
   const products = state.catalog.products || [];
   const sym = state.catalog.store.currency === 'SYP' ? 'ل.س' : '$';
 
-  container.innerHTML = products.map((p) => `
-    <div style="margin-bottom:24px;">
-      <h3 style="font-size:1.02rem; font-weight:900; margin-bottom:10px; color:var(--slate-900);">
-        🧱 ${escapeHtml(p.name)} <span style="font-size:0.82rem; color:var(--slate-500);">(${p.variants?.length || 0} أصناف)</span>
-      </h3>
-      <div class="table-wrap">
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th>المقاس (سم)</th>
-              <th>${escapeHtml(p.secondaryAttrLabel || 'الكثافة / السماكة')}</th>
-              <th>التغطية</th>
-              <th>السعر (${sym}) — اتركه فارغاً لـ «عرض سعر»</th>
-              <th>متوفر؟</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${(p.variants || []).map((v) => `
-              <tr>
-                <td dir="ltr" style="font-weight:800;">${escapeHtml(v.dimension)}</td>
-                <td>${escapeHtml(v.option)}</td>
-                <td>${Number(v.areaM2 || 1)} م²</td>
-                <td>
-                  <input
-                    type="number"
-                    step="0.01"
-                    min="0"
-                    class="price-cell-input"
-                    value="${v.price ?? ''}"
-                    placeholder="عرض سعر"
-                    data-matrix-price
-                    data-pid="${escapeHtml(p.id)}"
-                    data-vid="${escapeHtml(v.id)}"
-                  />
-                </td>
-                <td>
-                  <input
-                    type="checkbox"
-                    style="width:18px; height:18px; accent-color:var(--green-600); cursor:pointer;"
-                    ${v.inStock !== false ? 'checked' : ''}
-                    data-matrix-stock
-                    data-pid="${escapeHtml(p.id)}"
-                    data-vid="${escapeHtml(v.id)}"
-                  />
-                </td>
-              </tr>
-            `).join('')}
-          </tbody>
-        </table>
-      </div>
-    </div>
-  `).join('');
+  if (state.priceProductFilter !== 'all' && !products.some((p) => p.id === state.priceProductFilter)) {
+    state.priceProductFilter = 'all';
+  }
+
+  if (filtersEl) {
+    filtersEl.innerHTML = `
+      <button type="button" class="price-filter-pill ${state.priceProductFilter === 'all' ? 'active' : ''}" data-pf-id="all">الكل (${products.reduce((s, p) => s + (p.variants?.length || 0), 0)})</button>
+      ${products.map((p) => `
+        <button type="button" class="price-filter-pill ${state.priceProductFilter === p.id ? 'active' : ''}" data-pf-id="${escapeHtml(p.id)}">
+          ${escapeHtml(p.name)} (${p.variants?.length || 0})
+        </button>
+      `).join('')}
+    `;
+  }
+
+  const visibleProducts = state.priceProductFilter === 'all'
+    ? products
+    : products.filter((p) => p.id === state.priceProductFilter);
+
+  const cardsHtml = [];
+  for (const p of visibleProducts) {
+    // Group variants by dimension so each dimension becomes a clean zero-scroll card
+    const byDim = new Map();
+    for (const v of p.variants || []) {
+      const dim = v.dimension || 'قياسي';
+      if (!byDim.has(dim)) byDim.set(dim, []);
+      byDim.get(dim).push(v);
+    }
+
+    for (const [dim, vars] of byDim.entries()) {
+      const sampleArea = Number(vars[0]?.areaM2 || 1);
+      cardsHtml.push(`
+        <div class="price-group-card">
+          <div class="price-group-head">
+            <div>
+              <div class="price-group-prod">${escapeHtml(p.name)}</div>
+              <div class="price-group-dim">${escapeHtml(dim)} سم</div>
+            </div>
+            <span class="price-group-area">تغطية ${sampleArea} م²</span>
+          </div>
+          <div class="price-group-grid">
+            ${vars.map((v) => {
+              const inStock = v.inStock !== false;
+              return `
+                <div class="price-variant-tile ${inStock ? '' : 'out-stock'}">
+                  <div class="price-tile-top">
+                    <span class="price-tile-opt">${escapeHtml(v.option)}</span>
+                    <button
+                      type="button"
+                      class="stock-toggle-btn ${inStock ? 'in-stock' : 'no-stock'}"
+                      data-matrix-stock-btn
+                      data-pid="${escapeHtml(p.id)}"
+                      data-vid="${escapeHtml(v.id)}"
+                    >
+                      ${inStock ? 'متوفر' : 'نفد'}
+                    </button>
+                  </div>
+                  <div class="price-input-wrap">
+                    <input
+                      type="number"
+                      step="0.01"
+                      min="0"
+                      class="price-tile-input"
+                      value="${v.price ?? ''}"
+                      placeholder="عرض سعر"
+                      data-matrix-price
+                      data-pid="${escapeHtml(p.id)}"
+                      data-vid="${escapeHtml(v.id)}"
+                    />
+                    <span class="price-currency-tag">${sym}</span>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `);
+    }
+  }
+
+  container.innerHTML = cardsHtml.length
+    ? `<div class="price-groups-stack">${cardsHtml.join('')}</div>`
+    : `<div class="alert-box alert-warn">لا توجد أصناف لعرضها.</div>`;
 }
 
-// ===== Render Orders Tab =====
+// ===== Render Orders Tab (Desktop Table + Mobile Cards) =====
 function renderOrdersTab() {
   const tbody = $('ordersTableBody');
+  const mobileList = $('ordersMobileList');
   const filtered = state.orderFilter === 'all'
     ? state.orders
     : state.orders.filter((o) => o.status === state.orderFilter);
 
   if (!filtered.length) {
     tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:30px; color:var(--slate-500);">لا توجد طلبات في هذا التصنيف حالياً. يمكنك لصق أي طلب وارد من واتساب بالزر أعلاه.</td></tr>`;
+    if (mobileList) {
+      mobileList.innerHTML = `<div class="alert-box alert-warn" style="text-align:center;">لا توجد طلبات في هذا التصنيف حالياً. اضغط «📋 لصق طلب من واتساب» لإضافة طلب وارد.</div>`;
+    }
     return;
   }
 
@@ -274,6 +323,39 @@ function renderOrdersTab() {
       </tr>
     `;
   }).join('');
+
+  if (mobileList) {
+    mobileList.innerHTML = filtered.map((o) => {
+      const itemsSummary = (o.items || []).map((it) => `• ${it.productName} (${it.dimension} — ${it.option}) × ${it.qty}`).join('<br/>');
+      const cleanPhone = String(o.customerPhone || '').replace(/[^\d]/g, '');
+      const waHref = cleanPhone ? `https://wa.me/${cleanPhone.startsWith('0') ? '963' + cleanPhone.slice(1) : cleanPhone}` : '';
+
+      return `
+        <article class="order-mobile-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+            <span dir="ltr" style="font-weight:900; font-size:0.95rem; color:var(--amber-600);">#${escapeHtml(o.id)}</span>
+            <select class="select" style="width:auto; padding:5px 10px; font-size:0.8rem; border-radius:999px;" data-order-status="${escapeHtml(o.id)}">
+              <option value="new" ${o.status === 'new' ? 'selected' : ''}>🟡 جديد</option>
+              <option value="processing" ${o.status === 'processing' ? 'selected' : ''}>🔵 قيد التجهيز</option>
+              <option value="done" ${o.status === 'done' ? 'selected' : ''}>🟢 تم التسليم</option>
+              <option value="cancelled" ${o.status === 'cancelled' ? 'selected' : ''}>🔴 ملغي</option>
+            </select>
+          </div>
+          <div style="font-weight:800; font-size:0.94rem;">
+            ${escapeHtml(o.customerName)} ${o.customerPhone ? `— <span dir="ltr" style="color:var(--slate-600);">${escapeHtml(o.customerPhone)}</span>` : ''}
+          </div>
+          <div style="font-size:0.78rem; color:var(--slate-500); margin-top:2px;">
+            📍 ${escapeHtml(o.branchName || 'غير محدد')} • ${formatArabicDate(o.createdAt)}
+          </div>
+          <div class="order-mobile-items">${itemsSummary || escapeHtml(o.notes || '—')}</div>
+          <div style="display:flex; gap:8px;">
+            ${waHref ? `<a href="${waHref}" target="_blank" rel="noopener" class="btn btn-green btn-sm" style="flex:1;">💬 واتساب الزبون</a>` : ''}
+            <button type="button" class="btn btn-danger btn-sm" data-del-order="${escapeHtml(o.id)}">حذف</button>
+          </div>
+        </article>
+      `;
+    }).join('');
+  }
 }
 
 // ===== Render Settings & Branches =====
@@ -417,12 +499,12 @@ function renderModalVariants() {
   }
   tbody.innerHTML = variants.map((v, idx) => `
     <tr data-v-idx="${idx}">
-      <td><input class="input" dir="ltr" data-vf="dimension" value="${escapeHtml(v.dimension)}" placeholder="200×100" /></td>
-      <td><input class="input" data-vf="option" value="${escapeHtml(v.option)}" placeholder="كثافة 10 / ارتفاع 3 سم" /></td>
-      <td><input class="input" dir="ltr" type="number" step="0.01" data-vf="areaM2" value="${v.areaM2 ?? 1}" style="width:85px;" /></td>
-      <td><input class="input" dir="ltr" type="number" step="0.01" data-vf="price" value="${v.price ?? ''}" placeholder="اختياري" style="width:100px;" /></td>
-      <td style="text-align:center;"><input type="checkbox" data-vf="inStock" ${v.inStock !== false ? 'checked' : ''} style="width:18px; height:18px;" /></td>
-      <td><button type="button" class="btn btn-danger btn-sm" data-rm-var="${idx}">✕</button></td>
+      <td data-label="المقاس"><input class="input" dir="ltr" data-vf="dimension" value="${escapeHtml(v.dimension)}" placeholder="200×100" /></td>
+      <td data-label="الكثافة / السماكة"><input class="input" data-vf="option" value="${escapeHtml(v.option)}" placeholder="كثافة 10 / ارتفاع 3 سم" /></td>
+      <td data-label="التغطية (م²)"><input class="input" dir="ltr" type="number" step="0.01" data-vf="areaM2" value="${v.areaM2 ?? 1}" style="width:85px;" /></td>
+      <td data-label="السعر (اختياري)"><input class="input" dir="ltr" type="number" step="0.01" data-vf="price" value="${v.price ?? ''}" placeholder="اختياري" style="width:100px;" /></td>
+      <td data-label="متوفر؟" style="text-align:center;"><input type="checkbox" data-vf="inStock" ${v.inStock !== false ? 'checked' : ''} style="width:20px; height:20px; accent-color:var(--green-600);" /></td>
+      <td data-label="حذف"><button type="button" class="btn btn-danger btn-sm" data-rm-var="${idx}">✕ حذف</button></td>
     </tr>
   `).join('');
 }
@@ -543,15 +625,25 @@ function bindEvents() {
     checkLogin();
   });
 
-  // Tabs
-  document.querySelectorAll('.nav-tab').forEach((tab) => {
-    tab.addEventListener('click', () => {
-      document.querySelectorAll('.nav-tab').forEach((t) => t.classList.remove('active'));
-      document.querySelectorAll('.tab-panel').forEach((p) => p.classList.remove('active'));
-      tab.classList.add('active');
-      $(`tab-${tab.dataset.tab}`).classList.add('active');
+  // Tabs (Desktop top tabs + Mobile bottom nav synced)
+  const activateTab = (tabName) => {
+    document.querySelectorAll('.nav-tab, .admin-mnav').forEach((t) => {
+      t.classList.toggle('active', t.dataset.tab === tabName);
     });
+    document.querySelectorAll('.tab-panel').forEach((p) => p.classList.remove('active'));
+    const target = $(`tab-${tabName}`);
+    if (target) target.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  document.querySelectorAll('.nav-tab, .admin-mnav').forEach((tab) => {
+    tab.addEventListener('click', () => activateTab(tab.dataset.tab));
   });
+
+  const btnQuickPrices = $('btnQuickGoPrices');
+  if (btnQuickPrices) btnQuickPrices.addEventListener('click', () => activateTab('prices'));
+  const btnQuickAdd = $('btnQuickAddProduct');
+  if (btnQuickAdd) btnQuickAdd.addEventListener('click', () => openProductModal(null));
 
   // Price Show/Hide Switches
   const handleTogglePrices = (checked) => {
@@ -570,10 +662,20 @@ function bindEvents() {
     showToast('تم تغيير العملة بنجاح');
   });
 
-  // Price Matrix Inline Edits
+  // Price Product Filter Pills
+  const pfEl = $('priceProductFilters');
+  if (pfEl) {
+    pfEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-pf-id]');
+      if (!btn) return;
+      state.priceProductFilter = btn.dataset.pfId;
+      renderPriceMatrix();
+    });
+  }
+
+  // Price Matrix Inline Edits (Cards)
   $('priceMatrixContainer').addEventListener('change', (e) => {
     const priceInput = e.target.closest('[data-matrix-price]');
-    const stockCheck = e.target.closest('[data-matrix-stock]');
     if (priceInput) {
       const p = state.catalog.products.find((x) => x.id === priceInput.dataset.pid);
       const v = p?.variants?.find((x) => x.id === priceInput.dataset.vid);
@@ -583,13 +685,17 @@ function bindEvents() {
         saveDraft();
       }
     }
-    if (stockCheck) {
-      const p = state.catalog.products.find((x) => x.id === stockCheck.dataset.pid);
-      const v = p?.variants?.find((x) => x.id === stockCheck.dataset.vid);
-      if (v) {
-        v.inStock = stockCheck.checked;
-        saveDraft();
-      }
+  });
+
+  $('priceMatrixContainer').addEventListener('click', (e) => {
+    const stockBtn = e.target.closest('[data-matrix-stock-btn]');
+    if (!stockBtn) return;
+    const p = state.catalog.products.find((x) => x.id === stockBtn.dataset.pid);
+    const v = p?.variants?.find((x) => x.id === stockBtn.dataset.vid);
+    if (v) {
+      v.inStock = v.inStock === false;
+      saveDraft();
+      renderPriceMatrix();
     }
   });
 
@@ -759,19 +865,20 @@ function bindEvents() {
     });
   });
 
-  $('ordersTableBody').addEventListener('change', (e) => {
+  const handleOrderStatusChange = (e) => {
     const sel = e.target.closest('[data-order-status]');
     if (!sel) return;
     const order = state.orders.find((o) => o.id === sel.dataset.orderStatus);
     if (order) {
       order.status = sel.value;
       saveOrders(state.orders);
+      renderOrdersTab();
       renderOverview();
       showToast(`تم تحديث حالة الطلب #${order.id}`);
     }
-  });
+  };
 
-  $('ordersTableBody').addEventListener('click', (e) => {
+  const handleOrderDelete = (e) => {
     const del = e.target.closest('[data-del-order]');
     if (!del) return;
     if (!confirm('هل تريد حذف هذا الطلب من السجل؟')) return;
@@ -779,7 +886,15 @@ function bindEvents() {
     saveOrders(state.orders);
     renderOrdersTab();
     renderOverview();
-  });
+  };
+
+  $('ordersTableBody').addEventListener('change', handleOrderStatusChange);
+  $('ordersTableBody').addEventListener('click', handleOrderDelete);
+  const mobileOrdersEl = $('ordersMobileList');
+  if (mobileOrdersEl) {
+    mobileOrdersEl.addEventListener('change', handleOrderStatusChange);
+    mobileOrdersEl.addEventListener('click', handleOrderDelete);
+  }
 
   $('btnPasteWaOrder').addEventListener('click', () => {
     $('waOrderPasteText').value = '';
@@ -920,18 +1035,21 @@ function bindEvents() {
     }
   });
 
-  // Publish Button -> GitHub API
-  $('btnPublishGitHub').addEventListener('click', async () => {
+  // Publish Button -> GitHub API (Desktop + Mobile Floating Bar)
+  const runPublishFlow = async () => {
     const cfg = getGitHubConfig();
     if (!isGitHubConfigured(cfg)) {
-      document.querySelector('[data-tab="settings"]').click();
+      activateTab('settings');
       showToast('أدخل بيانات مستودع GitHub و Token أولاً للنشر المباشر');
       return;
     }
 
-    const btn = $('btnPublishGitHub');
-    const originalText = btn.textContent;
-    btn.disabled = true;
+    const desktopBtn = $('btnPublishGitHub');
+    const mobileBtn = $('btnMobilePublish');
+    const desktopOrig = desktopBtn.textContent;
+    const mobileOrig = mobileBtn ? mobileBtn.textContent : '';
+    desktopBtn.disabled = true;
+    if (mobileBtn) mobileBtn.disabled = true;
 
     try {
       state.catalog.version = generateVersionStamp();
@@ -941,7 +1059,10 @@ function bindEvents() {
       await publishToGitHub({
         catalog: state.catalog,
         pendingImages,
-        onProgress: (msg) => { btn.textContent = `⏳ ${msg}`; }
+        onProgress: (msg) => {
+          desktopBtn.textContent = `⏳ ${msg}`;
+          if (mobileBtn) mobileBtn.textContent = '⏳ جاري النشر...';
+        }
       });
 
       localStorage.setItem(STORAGE_KEYS.DRAFT_CATALOG, JSON.stringify(state.catalog));
@@ -954,10 +1075,18 @@ function bindEvents() {
     } catch (err) {
       showToast(`❌ تعذر النشر: ${err.message}`);
     } finally {
-      btn.disabled = false;
-      btn.textContent = originalText;
+      desktopBtn.disabled = false;
+      desktopBtn.textContent = desktopOrig;
+      if (mobileBtn) {
+        mobileBtn.disabled = false;
+        mobileBtn.textContent = mobileOrig;
+      }
     }
-  });
+  };
+
+  $('btnPublishGitHub').addEventListener('click', runPublishFlow);
+  const mobilePubBtn = $('btnMobilePublish');
+  if (mobilePubBtn) mobilePubBtn.addEventListener('click', runPublishFlow);
 
   // Manual JSON Export / Import / Reset
   $('btnDownloadJson').addEventListener('click', () => {

@@ -2,13 +2,14 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0F172A" />
   <title>لوحة التحكم | النادر للعزل والبناء</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/admin.css" />
+  <link rel="stylesheet" href="css/admin.css?v=3" />
 </head>
 <body>
 
@@ -39,17 +40,18 @@
     <header class="topbar">
       <div class="topbar-brand">
         <img src="assets/favicon.svg" alt="شعار" />
-        <div>
+        <div style="min-width:0;">
           <strong id="adminStoreName">النادر للعزل والبناء</strong>
-          <span>لوحة إدارة المنتجات والأسعار والنشر المباشر</span>
+          <span class="topbar-sub-desktop">لوحة إدارة المنتجات والأسعار والنشر المباشر</span>
+          <span id="mobileTopStatus" class="topbar-sub-mobile clean">● متطابق مع المنشور</span>
         </div>
       </div>
 
       <div class="topbar-actions">
-        <span id="publishStatusPill" class="status-pill clean">● متطابق مع المنشور</span>
-        <a href="index.html?preview=local" target="_blank" rel="noopener" class="btn btn-ghost-light">👁 معاينة التعديلات</a>
-        <button id="btnPublishGitHub" type="button" class="btn btn-amber">🚀 نشر التحديثات على GitHub</button>
-        <button id="btnLogout" type="button" class="btn btn-ghost-light" title="تسجيل الخروج">خروج</button>
+        <span id="publishStatusPill" class="status-pill clean desktop-only-pill">● متطابق مع المنشور</span>
+        <a href="index.html?preview=local" target="_blank" rel="noopener" class="btn btn-ghost-light btn-compact-mobile">👁 <span>معاينة</span></a>
+        <button id="btnPublishGitHub" type="button" class="btn btn-amber desktop-publish-btn">🚀 نشر التحديثات على GitHub</button>
+        <button id="btnLogout" type="button" class="btn btn-ghost-light btn-compact-mobile" title="تسجيل الخروج">خروج</button>
       </div>
     </header>
 
@@ -106,6 +108,19 @@
           </div>
         </div>
 
+        <div class="card quick-shortcuts-card">
+          <div class="card-head" style="margin-bottom:12px;">
+            <div>
+              <h2 style="color:#FBBF24;">⚡ اختصارات سريعة للإدارة</h2>
+              <p class="card-sub" style="color:#CBD5E1;">وصول مباشر لتعديل الأسعار أو إضافة مقاسات وصور جديدة من هاتفك.</p>
+            </div>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <button id="btnQuickGoPrices" type="button" class="btn btn-amber">💲 محرر الأسعار السريع</button>
+            <button id="btnQuickAddProduct" type="button" class="btn btn-ghost-light">+ إضافة منتج / صور</button>
+          </div>
+        </div>
+
         <div class="card">
           <div class="card-head">
             <div>
@@ -156,7 +171,7 @@
             </div>
           </div>
 
-          <div class="switch-row" style="margin-bottom:16px;">
+          <div class="switch-row" style="margin-bottom:14px;">
             <div>
               <strong>عرض الأسعار للزبائن في المتجر</strong>
               <p class="card-sub">أطفئ هذا الزر إذا أردت إخفاء جميع الأسعار مؤقتاً دون حذف الأرقام التي أدخلتها.</p>
@@ -166,6 +181,8 @@
               <span class="slider"></span>
             </label>
           </div>
+
+          <div id="priceProductFilters" class="price-filter-bar"></div>
 
           <div id="priceMatrixContainer"></div>
         </div>
@@ -193,7 +210,7 @@
             <button type="button" class="btn btn-outline btn-sm order-filter" data-filter="cancelled">ملغي</button>
           </div>
 
-          <div class="table-wrap">
+          <div class="table-wrap desktop-orders-table">
             <table class="data-table">
               <thead>
                 <tr>
@@ -209,6 +226,8 @@
               <tbody id="ordersTableBody"></tbody>
             </table>
           </div>
+
+          <div id="ordersMobileList" class="mobile-orders-list"></div>
         </div>
       </section>
 
@@ -358,6 +377,39 @@
         </div>
       </section>
     </main>
+
+    <!-- Mobile Floating Auto-Publish Bar (shows automatically when unsaved edits exist) -->
+    <div id="mobilePublishBar" class="mobile-publish-bar">
+      <div>
+        <div class="mobile-publish-title">● تعديلات بانتظار النشر</div>
+        <div class="mobile-publish-sub">اضغط لنشر التغييرات للزبائن على GitHub</div>
+      </div>
+      <button id="btnMobilePublish" type="button" class="btn btn-amber">🚀 نشر الآن</button>
+    </div>
+
+    <!-- Mobile Bottom App Navigation Bar -->
+    <nav class="admin-mobile-nav" aria-label="التنقل في لوحة التحكم">
+      <button type="button" class="admin-mnav active" data-tab="overview">
+        <span>📊</span>
+        <small>الرئيسية</small>
+      </button>
+      <button type="button" class="admin-mnav" data-tab="products">
+        <span>🧱</span>
+        <small>المنتجات</small>
+      </button>
+      <button type="button" class="admin-mnav" data-tab="prices">
+        <span>💲</span>
+        <small>الأسعار</small>
+      </button>
+      <button type="button" class="admin-mnav" data-tab="orders">
+        <span>📋</span>
+        <small>الطلبات</small>
+      </button>
+      <button type="button" class="admin-mnav" data-tab="settings">
+        <span>⚙️</span>
+        <small>الإعدادات</small>
+      </button>
+    </nav>
   </div>
 
   <!-- Product Editor Modal -->
@@ -443,8 +495,8 @@
             </div>
           </div>
 
-          <div class="table-wrap">
-            <table class="data-table" style="min-width:540px;">
+          <div class="table-wrap variants-editor-wrap">
+            <table class="data-table variants-editor-table" style="min-width:540px;">
               <thead>
                 <tr>
                   <th>المقاس</th>
@@ -488,6 +540,6 @@
 
   <div id="toast" class="toast" role="status"></div>
 
-  <script type="module" src="js/admin.js"></script>
+  <script type="module" src="js/admin.js?v=3"></script>
 </body>
 </html>
