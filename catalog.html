@@ -105,13 +105,13 @@
       flex-shrink: 0;
     }
     .bh-brand h1 {
-      font-size: 1.32rem;
+      font-size: 1.35rem;
       font-weight: 900;
       line-height: 1.32;
     }
     .bh-brand .sub {
       color: #FBBF24;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       font-weight: 800;
       margin-top: 4px;
     }
@@ -121,7 +121,7 @@
       border: 1px solid rgba(255,255,255,0.16);
       border-radius: 14px;
       padding: 10px 14px;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       white-space: nowrap;
     }
     .bh-meta div { margin-bottom: 3px; }
@@ -140,7 +140,7 @@
       border-right: 4px solid #F59E0B;
       border-radius: 12px;
       padding: 12px 16px;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       color: #334155;
       font-weight: 600;
     }
@@ -154,9 +154,9 @@
     }
     .cat-prod-head {
       display: grid;
-      grid-template-columns: 180px 1fr;
+      grid-template-columns: 185px 1fr;
       gap: 16px;
-      padding: 15px;
+      padding: 16px;
       background: #F8FAFC;
       border-bottom: 1px solid #E2E8F0;
       align-items: center;
@@ -174,28 +174,28 @@
       display: inline-block;
       background: #FEF3C7;
       color: #92400E;
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       font-weight: 800;
       padding: 2px 10px;
       border-radius: 999px;
       margin-bottom: 4px;
     }
     .cat-prod-title {
-      font-size: 1.15rem;
+      font-size: 1.2rem;
       font-weight: 900;
       color: #0F172A;
     }
     .cat-prod-sub {
-      font-size: 0.82rem;
+      font-size: 0.85rem;
       color: #475569;
-      margin-bottom: 4px;
+      margin-bottom: 5px;
     }
     .cat-prod-features {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 4px 12px;
       list-style: none;
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       color: #334155;
       font-weight: 600;
       margin-top: 6px;
@@ -206,7 +206,7 @@
       font-weight: 900;
     }
 
-    /* Desktop Spec Table */
+    /* Desktop Spec Table (Clean 3-Column Color-Coded by Dimension!) */
     .cat-table {
       width: 100%;
       border-collapse: collapse;
@@ -214,26 +214,28 @@
     .cat-table th {
       background: #0F172A;
       color: #fff;
-      font-size: 0.78rem;
+      font-size: 0.84rem;
       font-weight: 800;
       text-align: right;
-      padding: 8px 11px;
+      padding: 9px 14px;
     }
     .cat-table td {
-      padding: 7px 11px;
-      border-bottom: 1px solid #F1F5F9;
-      font-size: 0.83rem;
-      font-weight: 600;
-      color: #1E293B;
+      padding: 8px 14px;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #0F172A;
     }
-    .cat-table tr:nth-child(even) td { background: #FAFAFA; }
-    .dim-cell { direction: ltr; display: inline-block; font-weight: 800; color: #0F172A; }
-    .stock-yes { color: #15803D; font-weight: 800; font-size: 0.78rem; }
-    .stock-no { color: #DC2626; font-weight: 800; font-size: 0.78rem; }
-    .price-strong { font-weight: 900; color: #0F172A; }
-    .price-quote { color: #B45309; font-weight: 700; font-size: 0.78rem; }
+    .dim-pill-cell {
+      display: inline-block;
+      direction: ltr;
+      font-weight: 900;
+      padding: 3px 10px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+    }
 
-    /* ===== Mobile Big-Font Grouped Cards (Shown on phone browsers + Mobile PDF Mode!) ===== */
+    /* ===== Mobile Big-Font Color-Coded Dimension Cards ===== */
     .mobile-dim-cards {
       display: none;
       padding: 12px;
@@ -242,92 +244,54 @@
       background: #F8FAFC;
     }
     .m-dim-card {
-      background: #fff;
-      border: 1.5px solid #CBD5E1;
-      border-radius: 15px;
+      border-radius: 16px;
       overflow: hidden;
+      border: 1.5px solid #CBD5E1;
+      background: #fff;
     }
     .m-dim-head {
-      background: #0F172A;
-      color: #fff;
-      padding: 10px 14px;
+      padding: 12px 15px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-    }
-    .m-dim-title {
-      font-size: 1.08rem;
-      font-weight: 900;
-      direction: ltr;
+      border-bottom: 1.5px solid rgba(15, 23, 42, 0.08);
     }
     .m-dim-prod-tag {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: #FBBF24;
-    }
-    .m-dim-area {
-      background: rgba(255,255,255,0.14);
-      color: #F8FAFC;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 800;
-      white-space: nowrap;
-    }
-    .m-dim-grid {
-      padding: 10px;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 9px;
-    }
-    .m-var-tile {
-      background: #F8FAFC;
-      border: 1.5px solid #E2E8F0;
-      border-radius: 12px;
-      padding: 10px 11px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .m-var-tile.out-stock {
-      background: #FFF5F5;
-      border-color: #FECACA;
-    }
-    .m-var-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 4px;
-    }
-    .m-var-opt {
-      font-size: 0.94rem;
-      font-weight: 900;
-      color: #0F172A;
-    }
-    .m-var-stock {
-      font-size: 0.72rem;
-      font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 999px;
-    }
-    .m-var-stock.yes { background: #DCFCE7; color: #15803D; }
-    .m-var-stock.no { background: #FEE2E2; color: #DC2626; }
-    .m-var-price {
-      font-size: 1.18rem;
-      font-weight: 900;
-      color: #0F172A;
-      direction: ltr;
-      text-align: right;
-    }
-    .m-var-quote {
       font-size: 0.82rem;
       font-weight: 800;
-      color: #B45309;
-      background: #FEF3C7;
-      padding: 4px 8px;
-      border-radius: 8px;
+      margin-bottom: 2px;
+    }
+    .m-dim-title {
+      font-size: 1.32rem;
+      font-weight: 900;
+      direction: ltr;
+      line-height: 1.15;
+    }
+    .m-dim-area {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 900;
+      white-space: nowrap;
+      background: rgba(255, 255, 255, 0.85);
+    }
+    .m-dim-grid {
+      padding: 12px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .m-opt-chip {
+      background: #FFFFFF;
+      border-radius: 12px;
+      padding: 12px 10px;
       text-align: center;
+      font-size: 1.12rem;
+      font-weight: 900;
+      color: #0F172A;
+      border: 1.5px solid rgba(15, 23, 42, 0.1);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
     }
 
     /* Branches Footer inside Brochure */
@@ -349,12 +313,12 @@
       border: 1px solid rgba(255,255,255,0.12);
       border-radius: 12px;
       padding: 10px 13px;
-      font-size: 0.82rem;
+      font-size: 0.84rem;
     }
     .cat-branch strong {
       display: block;
       color: #FBBF24;
-      font-size: 0.88rem;
+      font-size: 0.92rem;
       margin-bottom: 3px;
     }
     .cat-foot-bottom {
@@ -365,15 +329,15 @@
       gap: 8px;
       padding-top: 10px;
       border-top: 1px solid rgba(255,255,255,0.12);
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       color: #94A3B8;
     }
 
     .cont-caption {
       background: #F1F5F9;
       color: #0F172A;
-      padding: 7px 12px;
-      font-size: 0.82rem;
+      padding: 7px 14px;
+      font-size: 0.84rem;
       font-weight: 800;
       border-bottom: 1px solid #E2E8F0;
     }
@@ -400,15 +364,15 @@
     @media (max-width: 680px) {
       .sheet { width: 100%; margin: 0; border-radius: 0; }
       .brochure-header { padding: 20px 16px; }
-      .bh-brand h1 { font-size: 1.28rem; }
+      .bh-brand h1 { font-size: 1.32rem; }
       .brochure-body { padding: 14px; gap: 16px; }
       .cat-prod-head { grid-template-columns: 1fr; padding: 14px; gap: 12px; }
-      .cat-prod-title { font-size: 1.25rem; }
-      .cat-prod-features { grid-template-columns: 1fr; font-size: 0.86rem; }
+      .cat-prod-title { font-size: 1.3rem; }
+      .cat-prod-features { grid-template-columns: 1fr; font-size: 0.88rem; }
       .cat-table { display: none; }
       .mobile-dim-cards { display: flex; }
       .cat-branches-grid { grid-template-columns: 1fr; }
-      .bh-meta { width: 100%; text-align: right; font-size: 0.88rem; }
+      .bh-meta { width: 100%; text-align: right; font-size: 0.9rem; }
       .cat-footer { padding: 18px 16px; }
       .toolbar-actions { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
       .toolbar-actions .tbtn { width: 100%; font-size: 0.8rem; padding: 10px 8px; }
@@ -499,8 +463,35 @@
     const CATALOG_HEADER_TITLE = 'الوكيل الحصري لبيع الاستربور للفلين المثقّب';
     const CATALOG_HEADER_SUBTITLE = 'مركز وكيل حمص وحماة ومركز دمشق وريفها';
 
+    // Refined soft architectural color palette — one distinct subtle tint per dimension!
+    const DIMENSION_PALETTE = [
+      { bg: '#F0F9FF', headBg: '#E0F2FE', border: '#7DD3FC', accent: '#0369A1', chipBorder: '#BAE6FD', rowBg: '#F4FAFF' }, // Sky Blue
+      { bg: '#FFFBEB', headBg: '#FEF3C7', border: '#FCD34D', accent: '#B45309', chipBorder: '#FDE68A', rowBg: '#FFFDF2' }, // Warm Amber
+      { bg: '#ECFDF5', headBg: '#D1FAE5', border: '#6EE7B7', accent: '#047857', chipBorder: '#A7F3D0', rowBg: '#F2FDF8' }, // Soft Emerald
+      { bg: '#EEF2FF', headBg: '#E0E7FF', border: '#A5B4FC', accent: '#4338CA', chipBorder: '#C7D2FE', rowBg: '#F5F7FF' }, // Soft Indigo
+      { bg: '#FFF1F2', headBg: '#FFE4E6', border: '#FDA4AF', accent: '#BE123C', chipBorder: '#FECDD3', rowBg: '#FFF6F7' }, // Soft Rose
+      { bg: '#F0FDFA', headBg: '#CCFBF1', border: '#5EEAD4', accent: '#0F766E', chipBorder: '#99F6E4', rowBg: '#F4FEFC' }, // Soft Teal
+      { bg: '#F5F3FF', headBg: '#EDE9FE', border: '#C4B5FD', accent: '#6D28D9', chipBorder: '#DDD6FE', rowBg: '#F9F8FF' }, // Soft Violet
+      { bg: '#FFF7ED', headBg: '#FFEDD5', border: '#FDBA74', accent: '#C2410C', chipBorder: '#FED7AA', rowBg: '#FFF9F3' }  // Soft Apricot
+    ];
+
     let loadedCatalog = null;
     let storeUrlCached = 'https://adil499.github.io/nader-store/';
+
+    function buildDimensionColorMap(products) {
+      const map = new Map();
+      let idx = 0;
+      for (const p of products || []) {
+        for (const v of p.variants || []) {
+          const key = `${p.id}::${v.dimension || 'قياسي'}`;
+          if (!map.has(key)) {
+            map.set(key, DIMENSION_PALETTE[idx % DIMENSION_PALETTE.length]);
+            idx++;
+          }
+        }
+      }
+      return map;
+    }
 
     function showToast(msg) {
       const el = $('toast');
@@ -532,17 +523,18 @@
       return Array.from(map.entries());
     }
 
-    function buildTableRowsHtml(variants, store) {
+    // Clean 3-column spec table (NO التوفّر, NO السعر) with subtle color tint per dimension!
+    function buildTableRowsHtml(p, variants, colorMap) {
       return variants.map((v) => {
-        const priced = hasVisiblePrice(v, store);
-        const inStock = v.inStock !== false;
+        const dim = v.dimension || 'قياسي';
+        const col = colorMap.get(`${p.id}::${dim}`) || DIMENSION_PALETTE[0];
         return `
-          <tr>
-            <td><span class="dim-cell">${escapeHtml(v.dimension)}</span></td>
-            <td>${escapeHtml(v.option)}</td>
-            <td>${Number(v.areaM2 || 1)} م²</td>
-            <td><span class="${inStock ? 'stock-yes' : 'stock-no'}">${inStock ? '● متوفر' : '● غير متوفر'}</span></td>
-            <td>${priced ? `<span class="price-strong">${escapeHtml(formatMoney(v.price, store))}</span>` : `<span class="price-quote">${escapeHtml(store.priceHiddenLabel || 'عند الطلب')}</span>`}</td>
+          <tr style="background:${col.rowBg};">
+            <td style="border-right:4px solid ${col.accent};">
+              <span class="dim-pill-cell" style="background:${col.headBg}; color:${col.accent}; border:1px solid ${col.border};">${escapeHtml(dim)}</span>
+            </td>
+            <td style="color:#0F172A; font-weight:800;">${escapeHtml(v.option)}</td>
+            <td style="color:#334155;">${Number(v.areaM2 || 1)} م²</td>
           </tr>
         `;
       }).join('');
@@ -567,7 +559,7 @@
       `;
     }
 
-    function buildTableHtml(p, variants, store) {
+    function buildTableHtml(p, variants, colorMap) {
       return `
         <table class="cat-table">
           <thead>
@@ -575,58 +567,49 @@
               <th>المقاس (سم)</th>
               <th>${escapeHtml(p.secondaryAttrLabel || 'الكثافة / السماكة')}</th>
               <th>التغطية / ${escapeHtml(p.unitLabel || 'قطعة')}</th>
-              <th>التوفّر</th>
-              <th>السعر</th>
             </tr>
           </thead>
-          <tbody>${buildTableRowsHtml(variants, store)}</tbody>
+          <tbody>${buildTableRowsHtml(p, variants, colorMap)}</tbody>
         </table>
       `;
     }
 
-    function buildSingleDimensionCardHtml(productName, dim, vars, store, showProdLabel = false) {
+    // Color-coded large-font Mobile Dimension Card (NO التوفّر, NO السعر!)
+    function buildSingleDimensionCardHtml(p, dim, vars, colorMap, showProdLabel = false) {
+      const col = colorMap.get(`${p.id}::${dim}`) || DIMENSION_PALETTE[0];
       const area = Number(vars[0]?.areaM2 || 1);
       return `
-        <div class="m-dim-card">
-          <div class="m-dim-head">
+        <div class="m-dim-card" style="background:${col.bg}; border-color:${col.border};">
+          <div class="m-dim-head" style="background:${col.headBg}; border-right:5px solid ${col.accent};">
             <div>
-              ${showProdLabel ? `<div class="m-dim-prod-tag">${escapeHtml(productName)}</div>` : ''}
-              <div class="m-dim-title">${escapeHtml(dim)} سم</div>
+              ${showProdLabel ? `<div class="m-dim-prod-tag" style="color:${col.accent};">${escapeHtml(p.name)}</div>` : ''}
+              <div class="m-dim-title" style="color:#0F172A;">${escapeHtml(dim)} سم</div>
             </div>
-            <span class="m-dim-area">تغطية ${area} م²</span>
+            <span class="m-dim-area" style="color:${col.accent}; border:1px solid ${col.border};">تغطية ${area} م²</span>
           </div>
           <div class="m-dim-grid">
-            ${vars.map((v) => {
-              const priced = hasVisiblePrice(v, store);
-              const inStock = v.inStock !== false;
-              return `
-                <div class="m-var-tile ${inStock ? '' : 'out-stock'}">
-                  <div class="m-var-top">
-                    <span class="m-var-opt">${escapeHtml(v.option)}</span>
-                    <span class="m-var-stock ${inStock ? 'yes' : 'no'}">${inStock ? 'متوفر' : 'نفد'}</span>
-                  </div>
-                  ${priced
-                    ? `<div class="m-var-price">${escapeHtml(formatMoney(v.price, store))}</div>`
-                    : `<div class="m-var-quote">اطلب عرض سعر</div>`
-                  }
-                </div>
-              `;
-            }).join('')}
+            ${vars.map((v) => `
+              <div class="m-opt-chip" style="border-color:${col.chipBorder};">
+                ${escapeHtml(v.option)}
+              </div>
+            `).join('')}
           </div>
         </div>
       `;
     }
 
-    function buildMobileDimCardsHtml(p, store) {
+    function buildMobileDimCardsHtml(p, colorMap) {
       const groups = groupVariantsByDimension(p.variants);
       return `
         <div class="mobile-dim-cards">
-          ${groups.map(([dim, vars]) => buildSingleDimensionCardHtml(p.name, dim, vars, store, false)).join('')}
+          ${groups.map(([dim, vars]) => buildSingleDimensionCardHtml(p, dim, vars, colorMap, false)).join('')}
         </div>
       `;
     }
 
-    // Shared Sandbox PDF Renderer Engine (supports both 'mobile' huge-font portrait PDF and 'a4' print PDF!)
+    // Shared Sandbox PDF Renderer Engine:
+    // - 'mobile': Extra-large typography (380px -> 118mm) + dynamic tight page height -> ZERO wasted empty gap at bottom!
+    // - 'a4': Crisp 2-page A4 print catalog with 3 clean columns + per-dimension subtle colors!
     async function exportPdf(mode = 'mobile') {
       const mobileBtn = $('btnDownloadMobilePdf');
       const a4Btn = $('btnDownloadA4Pdf');
@@ -642,7 +625,7 @@
       mobileBtn.disabled = true;
       a4Btn.disabled = true;
       activeBtn.textContent = mode === 'mobile' ? '⏳ جاري تجهيز كتالوج الجوال...' : '⏳ جاري تجهيز كتالوج A4...';
-      showToast(mode === 'mobile' ? 'جاري توليد ملف PDF مخصّص للجوال بخط كبير وواضح...' : 'جاري توليد ملف PDF للطباعة بمقاس A4...');
+      showToast(mode === 'mobile' ? 'جاري توليد كتالوج الجوال بحجم كبير وبدون فراغات...' : 'جاري توليد كتالوج الطباعة A4...');
 
       let sandboxIframe = null;
       try {
@@ -651,8 +634,9 @@
         }
 
         const catalog = loadedCatalog;
-        const { store, branches, products } = catalog;
+        const { store, products } = catalog;
         const activeProducts = (products || []).filter((p) => p.active !== false);
+        const colorMap = buildDimensionColorMap(activeProducts);
 
         const productDataUrls = {};
         for (const p of activeProducts) {
@@ -665,14 +649,15 @@
         }
 
         const isMobilePdf = mode === 'mobile';
-        const RENDER_W = isMobilePdf ? 430 : 794;
-        const pageW = isMobilePdf ? 118 : 210;
-        const pageH = isMobilePdf ? 215 : 297;
-        const marginX = isMobilePdf ? 5 : 8;
+        // Narrower RENDER_W (380px) mapped to 112mm printable width makes every font, card & photo BIGGER & BOLDER on phones!
+        const RENDER_W = isMobilePdf ? 380 : 794;
+        const pageW = isMobilePdf ? 120 : 210;
+        const fixedPageH = isMobilePdf ? 205 : 297;
+        const marginX = isMobilePdf ? 4 : 8;
         const marginTop = isMobilePdf ? 5 : 8;
-        const marginBottom = isMobilePdf ? 9 : 12;
+        const marginBottom = isMobilePdf ? 10 : 12;
         const contentW = pageW - marginX * 2;
-        const maxY = pageH - marginBottom;
+        const maxContentY = fixedPageH - marginBottom;
 
         sandboxIframe = document.createElement('iframe');
         sandboxIframe.setAttribute('aria-hidden', 'true');
@@ -688,52 +673,49 @@
           : rawCss;
 
         const mobileModeExtraCss = `
-          .pdf-block .brochure-header { padding: 20px 18px; display: block !important; }
-          .pdf-block .bh-brand { min-width: 0; width: 100%; display: flex; align-items: center; gap: 12px; flex: none !important; }
-          .pdf-block .bh-logo-svg { width: 56px; height: 56px; flex-shrink: 0; }
-          .pdf-block .bh-brand h1 { font-size: 1.32rem; line-height: 1.35; }
+          .pdf-block .brochure-header { padding: 20px 16px; display: block !important; }
+          .pdf-block .bh-brand { min-width: 0; width: 100%; display: flex; align-items: center; gap: 11px; flex: none !important; }
+          .pdf-block .bh-logo-svg { width: 54px; height: 54px; flex-shrink: 0; }
+          .pdf-block .bh-brand h1 { font-size: 1.34rem; line-height: 1.34; }
           .pdf-block .bh-brand .sub { font-size: 0.94rem; margin-top: 4px; }
-          .pdf-block .bh-meta { display: block; width: 100%; margin-top: 14px; text-align: right; font-size: 0.92rem; padding: 11px 14px; white-space: normal; }
-          .pdf-block .intro-strip { padding: 14px 16px; font-size: 0.98rem; line-height: 1.7; }
-          .pdf-block .m-cover-summary { margin-top: 14px; background: #fff; border: 1.5px solid #CBD5E1; border-radius: 16px; padding: 16px; }
-          .pdf-block .m-cover-summary h3 { font-size: 1.08rem; font-weight: 900; color: #0F172A; margin-bottom: 10px; }
-          .pdf-block .m-cover-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 12px; margin-bottom: 8px; }
-          .pdf-block .m-cover-item strong { font-size: 0.96rem; color: #0F172A; }
-          .pdf-block .m-cover-item span { font-size: 0.82rem; font-weight: 800; color: #92400E; background: #FEF3C7; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
-          .pdf-block .m-cover-call { margin-top: 12px; background: #0F172A; color: #fff; border-radius: 14px; padding: 13px 16px; display: flex; align-items: center; justify-content: space-between; }
-          .pdf-block .m-cover-call strong { color: #FBBF24; font-size: 1.15rem; direction: ltr; }
+          .pdf-block .bh-meta { display: block; width: 100%; margin-top: 12px; text-align: right; font-size: 0.92rem; padding: 10px 13px; white-space: normal; }
+          .pdf-block .intro-strip { padding: 13px 14px; font-size: 1rem; line-height: 1.65; }
+          .pdf-block .m-cover-summary { margin-top: 12px; background: #fff; border: 1.5px solid #CBD5E1; border-radius: 16px; padding: 14px; }
+          .pdf-block .m-cover-summary h3 { font-size: 1.12rem; font-weight: 900; color: #0F172A; margin-bottom: 10px; }
+          .pdf-block .m-cover-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 12px; margin-bottom: 8px; }
+          .pdf-block .m-cover-item strong { font-size: 0.98rem; color: #0F172A; }
+          .pdf-block .m-cover-item span { font-size: 0.84rem; font-weight: 800; color: #92400E; background: #FEF3C7; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+          .pdf-block .m-cover-call { margin-top: 10px; background: #0F172A; color: #fff; border-radius: 13px; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; }
+          .pdf-block .m-cover-call strong { color: #FBBF24; font-size: 1.18rem; direction: ltr; }
           .pdf-block .m-prod-hero { border: 1.5px solid #CBD5E1; border-radius: 16px; overflow: hidden; background: #fff; }
-          .pdf-block .m-prod-hero img { width: 100%; height: 225px; object-fit: cover; display: block; border-bottom: 1px solid #E2E8F0; }
-          .pdf-block .m-prod-hero-body { padding: 15px 16px; }
-          .pdf-block .cat-badge { font-size: 0.84rem; padding: 3px 12px; }
-          .pdf-block .cat-prod-title { font-size: 1.36rem; margin-top: 2px; }
-          .pdf-block .cat-prod-sub { font-size: 0.94rem; margin-bottom: 8px; }
-          .pdf-block .m-prod-desc { font-size: 0.92rem; color: #334155; margin-bottom: 10px; line-height: 1.65; }
-          .pdf-block .cat-prod-features { grid-template-columns: 1fr; gap: 6px; font-size: 0.9rem; }
-          .pdf-block .m-dim-head { padding: 11px 14px; }
-          .pdf-block .m-dim-title { font-size: 1.2rem; }
-          .pdf-block .m-dim-prod-tag { font-size: 0.82rem; }
-          .pdf-block .m-dim-area { font-size: 0.84rem; padding: 4px 10px; }
+          .pdf-block .m-prod-hero img { width: 100%; height: 220px; object-fit: cover; display: block; border-bottom: 1px solid #E2E8F0; }
+          .pdf-block .m-prod-hero-body { padding: 14px 15px; }
+          .pdf-block .cat-badge { font-size: 0.86rem; padding: 3px 12px; }
+          .pdf-block .cat-prod-title { font-size: 1.4rem; margin-top: 2px; line-height: 1.25; }
+          .pdf-block .cat-prod-sub { font-size: 0.96rem; margin-bottom: 7px; }
+          .pdf-block .m-prod-desc { font-size: 0.94rem; color: #334155; margin-bottom: 10px; line-height: 1.62; }
+          .pdf-block .cat-prod-features { grid-template-columns: 1fr; gap: 6px; font-size: 0.92rem; }
+          .pdf-block .m-dim-head { padding: 12px 14px; }
+          .pdf-block .m-dim-title { font-size: 1.38rem; }
+          .pdf-block .m-dim-prod-tag { font-size: 0.84rem; }
+          .pdf-block .m-dim-area { font-size: 0.88rem; padding: 4px 11px; }
           .pdf-block .m-dim-grid { padding: 11px; gap: 10px; }
-          .pdf-block .m-var-tile { padding: 11px 12px; gap: 7px; }
-          .pdf-block .m-var-opt { font-size: 1.02rem; }
-          .pdf-block .m-var-stock { font-size: 0.78rem; padding: 3px 9px; }
-          .pdf-block .m-var-price { font-size: 1.34rem; }
-          .pdf-block .m-var-quote { font-size: 0.88rem; padding: 6px 8px; }
-          .pdf-block .cat-footer { padding: 18px 16px; border-radius: 16px; }
+          .pdf-block .m-opt-chip { padding: 13px 10px; font-size: 1.2rem; }
+          .pdf-block .cat-footer { padding: 16px 15px; border-radius: 16px; }
           .pdf-block .cat-branches-grid { grid-template-columns: 1fr; gap: 10px; }
-          .pdf-block .cat-branch { font-size: 0.95rem; padding: 13px 14px; }
-          .pdf-block .cat-branch strong { font-size: 1.04rem; }
+          .pdf-block .cat-branch { font-size: 0.96rem; padding: 12px 14px; }
+          .pdf-block .cat-branch strong { font-size: 1.06rem; }
           .pdf-block .cat-foot-bottom { font-size: 0.82rem; flex-direction: column; align-items: flex-start; gap: 4px; }
         `;
 
         const a4ModeExtraCss = `
-          .pdf-block .brochure-header { padding: 20px 24px; }
-          .pdf-block .intro-strip { padding: 10px 14px; font-size: 0.86rem; }
-          .pdf-block .cat-prod-head { padding: 13px 15px; gap: 14px; grid-template-columns: 165px 1fr; }
-          .pdf-block .cat-table th { padding: 6.5px 10px; }
-          .pdf-block .cat-table td { padding: 5.5px 10px; font-size: 0.81rem; }
-          .pdf-block .cat-footer { padding: 15px 20px; }
+          .pdf-block .brochure-header { padding: 18px 22px; }
+          .pdf-block .intro-strip { padding: 9px 14px; font-size: 0.86rem; }
+          .pdf-block .cat-prod-head { padding: 11px 14px; gap: 14px; grid-template-columns: 155px 1fr; }
+          .pdf-block .cat-table th { padding: 6px 12px; font-size: 0.82rem; }
+          .pdf-block .cat-table td { padding: 4px 12px; font-size: 0.82rem; }
+          .pdf-block .dim-pill-cell { padding: 1px 8px; font-size: 0.8rem; }
+          .pdf-block .cat-footer { padding: 13px 18px; }
         `;
 
         idoc.open();
@@ -788,25 +770,17 @@
                 </div>
               `).join('')}
               <div class="m-cover-call">
-                <span style="font-size:0.9rem; font-weight:800;">📞 للطلب السريع وواتساب</span>
+                <span style="font-size:0.94rem; font-weight:800;">📞 للطلب السريع وواتساب</span>
                 <strong>${escapeHtml(store.phoneDisplay || '0933969957')}</strong>
               </div>
             </div>
           `;
           blocksHtml.push(`
-            <div style="border-radius:16px; overflow:hidden; margin-bottom:14px;">${headerHtml}</div>
+            <div style="border-radius:16px; overflow:hidden; margin-bottom:12px;">${headerHtml}</div>
             ${introHtml}
             ${coverIndexHtml}
           `);
-        } else {
-          blocksHtml.push(`
-            <div style="border-radius:16px; overflow:hidden; margin-bottom:14px;">${headerHtml}</div>
-            ${introHtml}
-          `);
-        }
 
-        if (isMobilePdf) {
-          // Mobile PDF Mode: Large full-width product cover + big 2×2 dimension cards (zero zooming needed on phones!)
           for (const p of activeProducts) {
             blocksHtml.push(`
               <div class="m-prod-hero">
@@ -827,12 +801,16 @@
 
             const groups = groupVariantsByDimension(p.variants);
             for (const [dim, vars] of groups) {
-              blocksHtml.push(buildSingleDimensionCardHtml(p.name, dim, vars, store, true));
+              blocksHtml.push(buildSingleDimensionCardHtml(p, dim, vars, colorMap, true));
             }
           }
         } else {
-          // A4 Print PDF Mode: Clean 2-page corporate brochure tables
-          const FIRST_CHUNK = 14;
+          blocksHtml.push(`
+            <div style="border-radius:16px; overflow:hidden; margin-bottom:14px;">${headerHtml}</div>
+            ${introHtml}
+          `);
+
+          const FIRST_CHUNK = 12;
           const NEXT_CHUNK = 16;
           for (const p of activeProducts) {
             const variants = p.variants || [];
@@ -840,7 +818,7 @@
             blocksHtml.push(`
               <div class="cat-product">
                 ${buildProductHeadHtml(p, productDataUrls[p.id])}
-                ${firstBatch.length ? buildTableHtml(p, firstBatch, store) : ''}
+                ${firstBatch.length ? buildTableHtml(p, firstBatch, colorMap) : ''}
               </div>
             `);
 
@@ -849,8 +827,8 @@
               const batch = variants.slice(offset, offset + NEXT_CHUNK);
               blocksHtml.push(`
                 <div class="cat-product">
-                  <div class="cont-caption">تابع مقاسات وأسعار: ${escapeHtml(p.name)}</div>
-                  ${buildTableHtml(p, batch, store)}
+                  <div class="cont-caption">تابع مقاسات وكثافات: ${escapeHtml(p.name)}</div>
+                  ${buildTableHtml(p, batch, colorMap)}
                 </div>
               `);
               offset += NEXT_CHUNK;
@@ -860,17 +838,9 @@
 
         blocksHtml.push(footerHtml);
 
-        const { jsPDF } = window.jspdf;
-        const pdf = new jsPDF({
-          unit: 'mm',
-          format: isMobilePdf ? [pageW, pageH] : 'a4',
-          orientation: 'portrait',
-          compress: true
-        });
-
-        let cursorY = marginTop;
+        // Step 1: Capture every logical block at crisp 2x resolution
         const mount = idoc.getElementById('mount');
-
+        const capturedBlocks = [];
         for (let i = 0; i < blocksHtml.length; i++) {
           mount.innerHTML = `<div id="captureNode" class="pdf-block">${blocksHtml[i]}</div>`;
           const node = idoc.getElementById('captureNode');
@@ -891,40 +861,70 @@
           });
 
           const blockH = (nodeH / RENDER_W) * contentW;
-
-          if (cursorY > marginTop + 1 && cursorY + blockH > maxY) {
-            pdf.addPage(isMobilePdf ? [pageW, pageH] : 'a4', 'portrait');
-            cursorY = marginTop;
-          }
-
-          let drawW = contentW;
-          let drawH = blockH;
-          let drawX = marginX;
-          const availH = maxY - marginTop;
-          if (drawH > availH) {
-            const ratio = availH / drawH;
-            drawH = availH;
-            drawW = contentW * ratio;
-            drawX = (pageW - drawW) / 2;
-          }
-
-          pdf.addImage(dataUrl, 'JPEG', drawX, cursorY, drawW, drawH, undefined, 'FAST');
-          cursorY += drawH + (isMobilePdf ? 3.5 : 4);
+          capturedBlocks.push({ dataUrl, blockH });
         }
 
-        const totalPages = pdf.getNumberOfPages();
-        pdf.setFontSize(8.5);
-        pdf.setTextColor(100, 116, 139);
-        for (let pNum = 1; pNum <= totalPages; pNum++) {
-          pdf.setPage(pNum);
-          pdf.text(`${pNum} / ${totalPages}`, pageW / 2, pageH - 4, { align: 'center' });
+        // Step 2: Group captured blocks into clean pages
+        const blockGap = isMobilePdf ? 3.5 : 4;
+        const pages = [];
+        let currentPageBlocks = [];
+        let cursorY = marginTop;
+
+        for (const blk of capturedBlocks) {
+          if (currentPageBlocks.length > 0 && cursorY + blk.blockH > maxContentY) {
+            pages.push({ blocks: currentPageBlocks, usedY: cursorY - blockGap });
+            currentPageBlocks = [];
+            cursorY = marginTop;
+          }
+          currentPageBlocks.push({ ...blk, y: cursorY });
+          cursorY += blk.blockH + blockGap;
+        }
+        if (currentPageBlocks.length > 0) {
+          pages.push({ blocks: currentPageBlocks, usedY: cursorY - blockGap });
+        }
+
+        // Step 3: Build PDF — in Mobile Mode, each page trims exact bottom whitespace cleanly so EVERY page is 100% full & balanced!
+        const { jsPDF } = window.jspdf;
+        const firstPageH = isMobilePdf ? Math.ceil(pages[0].usedY + marginBottom) : fixedPageH;
+        const pdf = new jsPDF({
+          unit: 'mm',
+          format: isMobilePdf ? [pageW, firstPageH] : 'a4',
+          orientation: 'portrait',
+          compress: true
+        });
+
+        const totalPages = pages.length;
+        for (let pi = 0; pi < totalPages; pi++) {
+          const pg = pages[pi];
+          const thisPageH = isMobilePdf ? Math.ceil(pg.usedY + marginBottom) : fixedPageH;
+          if (pi > 0) {
+            pdf.addPage(isMobilePdf ? [pageW, thisPageH] : 'a4', 'portrait');
+          }
+
+          for (const blk of pg.blocks) {
+            let drawW = contentW;
+            let drawH = blk.blockH;
+            let drawX = marginX;
+            const availH = thisPageH - marginTop - marginBottom;
+            if (!isMobilePdf && drawH > availH) {
+              const ratio = availH / drawH;
+              drawH = availH;
+              drawW = contentW * ratio;
+              drawX = (pageW - drawW) / 2;
+            }
+            pdf.addImage(blk.dataUrl, 'JPEG', drawX, blk.y, drawW, drawH, undefined, 'FAST');
+          }
+
+          pdf.setFontSize(8.5);
+          pdf.setTextColor(100, 116, 139);
+          pdf.text(`${pi + 1} / ${totalPages}`, pageW / 2, thisPageH - 4, { align: 'center' });
         }
 
         const ver = (catalog.version || 'latest').replace(/[^\w.-]/g, '_');
         const fname = isMobilePdf ? `styropor-catalog-mobile-${ver}.pdf` : `styropor-catalog-A4-${ver}.pdf`;
         pdf.save(fname);
         showToast(isMobilePdf
-          ? `✅ تم تنزيل كتالوج الجوال (${totalPages} صفحات بخط كبير وواضح)!`
+          ? `✅ تم تنزيل كتالوج الجوال (${totalPages} صفحات بدون فراغات وبخط كبير)!`
           : `✅ تم تنزيل كتالوج الطباعة A4 (${totalPages} صفحات)!`);
       } catch (err) {
         console.error('PDF export error:', err);
@@ -974,6 +974,7 @@
       loadedCatalog = catalog;
       const { store, branches, products } = catalog;
       const activeProducts = (products || []).filter((p) => p.active !== false);
+      const colorMap = buildDimensionColorMap(activeProducts);
 
       document.title = `${CATALOG_HEADER_TITLE} — الكتالوج الرسمي (${catalog.version || ''})`;
       $('catStoreName').textContent = CATALOG_HEADER_TITLE;
@@ -998,8 +999,8 @@
         return `
           <section class="cat-product">
             ${buildProductHeadHtml(p, img)}
-            ${buildTableHtml(p, p.variants || [], store)}
-            ${buildMobileDimCardsHtml(p, store)}
+            ${buildTableHtml(p, p.variants || [], colorMap)}
+            ${buildMobileDimCardsHtml(p, colorMap)}
           </section>
         `;
       }).join('');
